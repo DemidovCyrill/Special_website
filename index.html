@@ -3,91 +3,78 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Приглашение на свидание 💌</title>
-  <meta name="description" content="Маленькое приглашение на свидание в стиле Telegram: выбери дату, занятие, кухню — и отправь ответ." />
+  <title>Свидание? 💌 Приглашение</title>
+  <meta name="description" content="Маленькое приглашение на свидание: выбери дату, планы и что-нибудь вкусное. Одна страница, никакой регистрации." />
   <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" content="#eef1f6" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0e1621" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#FCF3E7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#1B1314" media="(prefers-color-scheme: dark)" />
 
-  <!-- Иконка вкладки: сердце-конверт, без внешних файлов -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💌</text></svg>" />
 
-  <!-- Все пути относительные: сайт работает и в корне домена, и в /Special_website/ на GitHub Pages -->
+  <!-- Шрифты лежат локально: сайт не зависит от внешних CDN -->
+  <link rel="preload" href="assets/fonts/lora-cyr-600.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/nunito-cyr-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/nunito-cyr-800.woff2" as="font" type="font/woff2" crossorigin />
+
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <!-- Декоративный фон вокруг «телефона» (виден только на десктопе) -->
-  <div class="scene" aria-hidden="true">
-    <span class="scene__glow scene__glow--1"></span>
-    <span class="scene__glow scene__glow--2"></span>
-    <span class="scene__glow scene__glow--3"></span>
+  <!-- Тёплый фон: кремовый градиент, мягкие круги и необязательное фото-размытие -->
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient__photo"></div>
+    <span class="blob blob--rose"></span>
+    <span class="blob blob--mint"></span>
+    <span class="blob blob--peach"></span>
+    <span class="sparkle sparkle--1">✦</span>
+    <span class="sparkle sparkle--2">✧</span>
+    <span class="sparkle sparkle--3">✦</span>
   </div>
 
-  <!-- Сам «мессенджер» -->
-  <div class="phone" id="phone">
-    <!-- Слой фона: фото из assets/photos/background.jpg + полупрозрачный оверлей.
-         Если фото нет, остаётся градиент — сайт не выглядит сломанным. -->
-    <div class="phone__bg" aria-hidden="true"></div>
-
-    <header class="chat-header">
-      <button class="icon-btn chat-header__back" id="backBtn" type="button" aria-label="Назад" title="Назад">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-      </button>
-
-      <div class="chat-header__person">
-        <span class="avatar avatar--header">
-          <img class="avatar__img" src="assets/photos/avatar.jpg" alt="" onerror="this.classList.add('is-broken')" />
-          <span class="avatar__fallback" aria-hidden="true">💌</span>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand__avatar">
+          <img class="brand__img" src="assets/photos/avatar.jpg" alt="" onerror="this.classList.add('is-broken')" />
+          <span class="brand__fallback" aria-hidden="true">💌</span>
         </span>
-        <span class="chat-header__text">
-          <span class="chat-header__title">Свидание 💌</span>
-          <span class="chat-header__status" id="statusText">онлайн</span>
-        </span>
+        <span class="brand__name">Свидание<span class="brand__heart" aria-hidden="true">♥</span></span>
       </div>
 
       <button class="icon-btn" id="themeBtn" type="button" aria-label="Переключить тему" title="Светлая / тёмная тема">
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M20.5 14.2A8.5 8.5 0 019.8 3.5a7 7 0 1010.7 10.7z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M20.5 14.2A8.5 8.5 0 019.8 3.5a7 7 0 1010.7 10.7z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8" />
-          <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7" />
+          <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
         </svg>
       </button>
     </header>
 
-    <!-- Лента сообщений: всё содержимое экранов рендерится сюда из js/app.js -->
-    <main class="chat" id="chat" aria-live="polite" aria-label="Переписка"></main>
+    <!-- Шаги появляются только на экранах выбора -->
+    <div class="flow" id="flow" hidden>
+      <ol class="stepper" id="stepper" aria-label="Этапы приглашения"></ol>
+      <div class="progress" id="progress" role="progressbar" aria-label="Прогресс" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1">
+        <span class="progress__bar" id="progressBar"></span>
+      </div>
+    </div>
 
-    <!-- Поле для своего варианта (появляется только на экранах выбора) -->
-    <footer class="composer" id="composer" hidden>
-      <input
-        class="composer__input"
-        id="customInput"
-        type="text"
-        maxlength="60"
-        autocomplete="off"
-        enterkeyhint="done"
-        placeholder="Добавить свой вариант…"
-        aria-label="Добавить свой вариант"
-      />
-      <button class="composer__send" id="customAdd" type="button" aria-label="Добавить вариант">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
-        </svg>
-      </button>
-    </footer>
+    <main class="view view--enter" id="view" aria-live="polite"></main>
   </div>
 
-  <!-- defer: скрипты выполнятся после разбора HTML, порядок сохранён -->
+  <!-- Нижняя панель с главными кнопками, всегда под рукой -->
+  <footer class="actionbar" id="actionbar" hidden>
+    <div class="actionbar__inner" id="actionbarInner"></div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <script src="js/wheel.js" defer></script>
   <script src="js/form-handler.js" defer></script>
   <script src="js/app.js" defer></script>
 
   <noscript>
-    <p style="position:fixed;inset:auto 16px 16px;margin:0;padding:14px 16px;border-radius:14px;background:#fff;color:#111;font:15px/1.4 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.2);text-align:center">
+    <p style="position:fixed;inset:auto 16px 16px;margin:0;padding:14px 16px;border-radius:18px;background:#fffdf9;color:#44352f;font:16px/1.4 system-ui,sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.15);text-align:center">
       Включи, пожалуйста, JavaScript — без него приглашение не откроется 💌
     </p>
   </noscript>

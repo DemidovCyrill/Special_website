@@ -1,42 +1,31 @@
 /* =========================================================================
-   form-handler.js — отправка результата на почту через Web3Forms
+   form-handler.js — отправка ответа на почту через Web3Forms
    -------------------------------------------------------------------------
-   GitHub Pages умеет отдавать только статику, поэтому письма отправляем
-   через бесплатный сервис Web3Forms (https://web3forms.com).
+   GitHub Pages отдаёт только статику, поэтому письма отправляем через
+   бесплатный сервис Web3Forms (https://web3forms.com).
 
-   КАК ВКЛЮЧИТЬ ОТПРАВКУ:
-     1. Зарегистрируйся на web3forms.com (достаточно e-mail).
-     2. Создай Access Key и укажи в личном кабинете получателя:
-        demidovcyrill@yandex.ru
-     3. Вставь ключ в константу WEB3FORMS_ACCESS_KEY ниже
-        вместо 'YOUR_WEB3FORMS_ACCESS_KEY'.
-     4. Готово: кнопка «Отправить» на последнем экране шлёт POST-запрос
-        на https://api.web3forms.com/submit.
-
-   ВАЖНО: пока ключ не вставлен, отправка не выполняется, а пользователь
-   видит милое сообщение об ошибке (и подсказку для владельца сайта).
+   Access Key уже вставлен ниже. Получатель письма — demidovcyrill@yandex.ru
+   (проверьте адрес в личном кабинете Web3Forms).
    ========================================================================= */
 
 (function () {
   'use strict';
 
-  /* ⚠️ ВСТАВЬ СЮДА СВОЙ ACCESS KEY С web3forms.com ⚠️ */
-  const WEB3FORMS_ACCESS_KEY = 'YOUR_WEB3FORMS_ACCESS_KEY';
+  /* Access Key из личного кабинета Web3Forms */
+  const WEB3FORMS_ACCESS_KEY = '90fd7524-1630-44b1-b972-75cc1de30036';
 
-  /* Получатель настраивается в личном кабинете Web3Forms.
-     Здесь адрес хранится для справки и для текста письма. */
+  /* Получатель настраивается в кабинете Web3Forms; здесь — для справки */
   const RECIPIENT_EMAIL = 'demidovcyrill@yandex.ru';
 
   const ENDPOINT = 'https://api.web3forms.com/submit';
   const REQUEST_TIMEOUT_MS = 15000;
 
-  /** Проверяем, что ключ действительно заменён, а не остался заглушкой. */
   function isConfigured() {
     const key = String(WEB3FORMS_ACCESS_KEY || '').trim();
     return key.length > 10 && !/YOUR_WEB3FORMS_ACCESS_KEY/i.test(key);
   }
 
-  /** Красивое текстовое письмо — на случай, если почтовик покажет только текст. */
+  /** Текст письма — обычным текстом, чтобы читалось в любом почтовике. */
   function buildMessage(data) {
     const now = new Date().toLocaleString('ru-RU', {
       day: '2-digit',
@@ -46,22 +35,26 @@
       minute: '2-digit',
     });
 
-    return [
+    const lines = [
       'Новое приглашение на свидание 💌',
       '',
       `📅 Даты: ${data.dates.length ? data.dates.join(', ') : '—'}`,
       `✨ Чем займёмся: ${data.activities.length ? data.activities.join(', ') : '—'}`,
       `🍽️ Кухня: ${data.cuisines.length ? data.cuisines.join(', ') : 'не выбрана'}`,
-      `🎡 Фортуна: ${data.wheel || 'не крутила'}`,
-      '',
-      `Отправлено: ${now}`,
-      `Получатель: ${RECIPIENT_EMAIL}`,
-    ].join('\n');
+    ];
+
+    if (data.wheel && data.wheel.length) {
+      lines.push(`🎡 Колесо добавило: ${data.wheel.join(', ')}`);
+    }
+
+    lines.push('', `Отправлено: ${now}`, `Получатель: ${RECIPIENT_EMAIL}`);
+
+    return lines.join('\n');
   }
 
   /**
    * Отправляет ответ девушки на почту.
-   * @param {{dates: string[], activities: string[], cuisines: string[], wheel: string}} data
+   * @param {{dates: string[], activities: string[], cuisines: string[], wheel: string[]}} data
    * @returns {Promise<object>} ответ Web3Forms
    * @throws {Error} с кодом 'missing-key' | 'network' | 'server'
    */
@@ -75,18 +68,16 @@
     const payload = {
       access_key: WEB3FORMS_ACCESS_KEY,
       subject: 'Она ответила «да»: приглашение на свидание ❤️',
-      from_name: 'Сайт-приглашение',
-      // Отдельные поля — если в письме включена таблица, они придут строками
+      from_name: 'Сайт-приглашение «Свидание?»',
       dates: data.dates.join(', ') || '—',
       activities: data.activities.join(', ') || '—',
       cuisines: data.cuisines.join(', ') || '—',
-      fortune_wheel: data.wheel || '—',
+      fortune_wheel: (data.wheel || []).join(', ') || '—',
       message: buildMessage(data),
-      // Honeypot Web3Forms: боты заполняют это поле, люди — нет
+      // Honeypot Web3Forms: боты заполняют поле, люди — нет
       botcheck: '',
     };
 
-    // Ограничиваем ожидание, чтобы кнопка не «висла» вечно
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
 
@@ -131,7 +122,6 @@
     }
   }
 
-  // Публичный API для app.js
   window.DateInviteForm = {
     sendInvite,
     isConfigured,

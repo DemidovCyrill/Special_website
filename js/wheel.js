@@ -1,43 +1,46 @@
 /* =========================================================================
    wheel.js — колесо фортуны на <canvas>
    -------------------------------------------------------------------------
-   Класс FortuneWheel создаёт колесо, рисует секторы и умеет:
-     • spin()  — запустить вращение с плавным замедлением (ease-out);
-     • reset() — вернуть колесо в исходное положение, чтобы крутить снова;
-     • setLabels() — заменить список вариантов.
+   Колесо необязательное: оно выбирает одно развлечение из тех, что девушка
+   ещё не отметила, и приложение добавляет его к общему списку планов.
 
-   Позиция указателя — сверху (угол -90°). Победитель определяется
-   по сектору, который оказался под указателем после остановки.
+   Возможности:
+     • setLabels(labels) — заменить варианты (после каждого спина список
+       «оставшихся» уменьшается);
+     • spin()  — вращение с плавным замедлением (ease-out), по окончании
+       вызывает onResult(выпавший_вариант);
+     • reset() — вернуть колесо в исходное положение.
+
+   Указатель — сверху. Победитель выбирается случайно, а угол поворота
+   подгоняется так, чтобы его сектор встал ровно под указателем.
    ========================================================================= */
 
 (function () {
   'use strict';
 
   const TAU = Math.PI * 2;
-  const POINTER_ANGLE = -Math.PI / 2; // указатель смотрит сверху вниз
+  const POINTER_ANGLE = -Math.PI / 2;
   const START_ROTATION = -Math.PI / 2;
 
-  // Палитра секторов: спокойные «телеграмные» синие + тёплые розовые акценты
+  // Пастельная палитра под общий тёплый стиль сайта
   const PALETTE = [
-    '#4c9aff',
-    '#ff7fa8',
-    '#56c2b6',
-    '#ffb457',
-    '#9b8cff',
-    '#7bc86c',
-    '#ff9166',
-    '#6fb6ff',
+    '#f7a6b6',
+    '#ffd39a',
+    '#bfe8d8',
+    '#c9d6ff',
+    '#f6c0dd',
+    '#ffe08a',
+    '#d9c7ff',
+    '#b7e2f2',
   ];
 
-  const FONT_STACK =
-    '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, Arial, sans-serif';
+  const LABEL_COLOR = '#4a3b35';
+  const FONT_STACK = 'Nunito, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
 
-  /** Плавное замедление: быстро стартуем — мягко останавливаемся. */
   function easeOutQuart(t) {
     return 1 - Math.pow(1 - t, 4);
   }
 
-  /** Обрезаем длинный текст, чтобы он влез в сектор. */
   function truncate(text, max) {
     const value = String(text);
     return value.length > max ? value.slice(0, max - 1).trimEnd() + '…' : value;
@@ -81,30 +84,23 @@
       this.draw();
     }
 
-    /**
-     * Запускает вращение. Возвращает false, если крутить нечего или
-     * колесо уже крутится.
-     */
+    /** Запускает вращение. false — если крутить нечего или уже крутится. */
     spin() {
-      if (this.spinning || this.labels.length < 2) return false;
+      if (this.spinning || this.labels.length < 1) return false;
 
       const count = this.labels.length;
       const step = TAU / count;
 
-      // Заранее выбираем победителя — а угол подгоняем так, чтобы его
-      // сектор встал ровно под указателем. Так результат честный и точный.
+      // Победитель выбирается заранее, угол подгоняется под него
       const index = Math.floor(Math.random() * count);
       const targetBase = POINTER_ANGLE - (index + 0.5) * step;
 
-      // Минимум 6 полных оборотов, чтобы выглядело эффектно
       const current = this.rotation;
       const normalised = ((targetBase - current) % TAU + TAU) % TAU;
       const turns = 6 + Math.floor(Math.random() * 3);
       const target = current + normalised + TAU * turns;
 
       const duration = this._reducedMotion ? 500 : 4200 + Math.random() * 700;
-      const start = current;
-      const delta = target - start;
       const startedAt = performance.now();
 
       this.spinning = true;
@@ -112,7 +108,7 @@
 
       const tick = (now) => {
         const progress = Math.min(1, (now - startedAt) / duration);
-        this.rotation = start + delta * easeOutQuart(progress);
+        this.rotation = current + (target - current) * easeOutQuart(progress);
         this.draw();
 
         if (progress < 1) {
@@ -133,21 +129,6 @@
       return true;
     }
 
-    /**
-     * Ставит колесо так, чтобы сектор index оказался под указателем.
-     * Нужно, когда возвращаемся на экран с уже выпавшим результатом.
-     */
-    pointTo(index) {
-      const count = this.labels.length;
-      if (this.spinning || count === 0) return;
-      const safeIndex = Math.max(0, Math.min(count - 1, Number(index) || 0));
-      const step = TAU / count;
-      this.rotation = POINTER_ANGLE - (safeIndex + 0.5) * step;
-      this.resultIndex = safeIndex;
-      this.draw();
-    }
-
-    /** Возвращает колесо в исходное состояние (можно крутить заново). */
     reset() {
       if (this._frame !== null) {
         cancelAnimationFrame(this._frame);
@@ -167,7 +148,7 @@
       const size = this.canvas.width;
       const cx = size / 2;
       const cy = size / 2;
-      const radius = size / 2 - size * 0.03;
+      const radius = size / 2 - size * 0.035;
       const count = this.labels.length;
 
       ctx.clearRect(0, 0, size, size);
@@ -177,40 +158,40 @@
       }
 
       const step = TAU / count;
-      const labelSize = Math.max(16, Math.round(size * (count > 6 ? 0.036 : 0.043)));
+      const labelSize = Math.max(
+        17,
+        Math.round(size * (count > 6 ? 0.034 : count > 4 ? 0.038 : 0.044))
+      );
 
+      // Секторы
       for (let i = 0; i < count; i += 1) {
         const from = this.rotation + i * step;
         const to = from + step;
 
-        // Сектор
         ctx.beginPath();
         ctx.moveTo(cx, cy);
         ctx.arc(cx, cy, radius, from, to);
         ctx.closePath();
         ctx.fillStyle = PALETTE[i % PALETTE.length];
         ctx.fill();
-        ctx.lineWidth = size * 0.006;
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+        ctx.lineWidth = size * 0.005;
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
         ctx.stroke();
 
-        // Подпись вдоль радиуса. На левой половине колеса поворачиваем текст
-        // на 180°, иначе половина названий читается «вверх ногами».
+        // Подпись вдоль радиуса; на левой половине разворачиваем, чтобы
+        // половина названий не читалась «вверх ногами»
         const midAngle = from + step / 2;
-        const isFlipped = Math.cos(midAngle) < 0;
+        const isFlipped = count > 1 && Math.cos(midAngle) < 0;
 
         ctx.save();
         ctx.translate(cx, cy);
         ctx.rotate(isFlipped ? midAngle + Math.PI : midAngle);
         ctx.textAlign = isFlipped ? 'left' : 'right';
         ctx.textBaseline = 'middle';
-        ctx.fillStyle = '#ffffff';
-        ctx.font = `600 ${labelSize}px ${FONT_STACK}`;
-        ctx.shadowColor = 'rgba(12, 28, 48, 0.35)';
-        ctx.shadowBlur = size * 0.008;
-        ctx.shadowOffsetY = 1;
-        const maxChars = count > 6 ? 11 : count > 4 ? 14 : 18;
-        const labelRadius = radius - size * 0.045;
+        ctx.fillStyle = LABEL_COLOR;
+        ctx.font = `800 ${labelSize}px ${FONT_STACK}`;
+        const maxChars = count > 6 ? 12 : count > 4 ? 16 : 19;
+        const labelRadius = radius - size * 0.035;
         ctx.fillText(
           truncate(this.labels[i], maxChars),
           isFlipped ? -labelRadius : labelRadius,
@@ -219,14 +200,20 @@
         ctx.restore();
       }
 
-      // Внешнее кольцо
+      // Светлое кольцо по краю — как у пряничного колеса
       ctx.beginPath();
-      ctx.arc(cx, cy, radius - size * 0.012, 0, TAU);
-      ctx.lineWidth = size * 0.024;
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+      ctx.arc(cx, cy, radius - size * 0.008, 0, TAU);
+      ctx.lineWidth = size * 0.026;
+      ctx.strokeStyle = '#fff8ef';
       ctx.stroke();
 
-      // Лёгкий внутренний отблеск
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius - size * 0.021, 0, TAU);
+      ctx.lineWidth = size * 0.004;
+      ctx.strokeStyle = 'rgba(194, 55, 90, 0.28)';
+      ctx.stroke();
+
+      // Лёгкий блик
       const gloss = ctx.createRadialGradient(
         cx - radius * 0.35,
         cy - radius * 0.4,
@@ -235,27 +222,26 @@
         cy,
         radius
       );
-      gloss.addColorStop(0, 'rgba(255, 255, 255, 0.22)');
+      gloss.addColorStop(0, 'rgba(255, 255, 255, 0.25)');
       gloss.addColorStop(0.55, 'rgba(255, 255, 255, 0)');
       ctx.beginPath();
       ctx.arc(cx, cy, radius, 0, TAU);
       ctx.fillStyle = gloss;
       ctx.fill();
 
-      // Отмечаем выпавший сектор тонкой обводкой
+      // Выпавший сектор обводим белым
       if (this.resultIndex !== null && !this.spinning) {
         const from = this.rotation + this.resultIndex * step;
         ctx.beginPath();
         ctx.moveTo(cx, cy);
         ctx.arc(cx, cy, radius, from, from + step);
         ctx.closePath();
-        ctx.lineWidth = size * 0.014;
+        ctx.lineWidth = size * 0.012;
         ctx.strokeStyle = 'rgba(255, 255, 255, 0.95)';
         ctx.stroke();
       }
     }
   }
 
-  // Отдаём класс в глобальную область — app.js подхватит его при инициализации
   window.FortuneWheel = FortuneWheel;
 })();

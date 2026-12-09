@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Проверка Web3Forms с GitHub Pages</title>
+</head>
+<body style="margin:0;padding:20px;font:16px/1.5 monospace;background:#fff;color:#111">
+  <pre id="out">pending</pre>
+  <script>
+    (async () => {
+      const out = document.getElementById('out');
+      try {
+        const fd = new FormData();
+        fd.append('access_key', '90fd7524-1630-44b1-b972-75cc1de30036');
+        fd.append('subject', 'Проверка Web3Forms с GitHub Pages');
+        fd.append('from_name', 'Сайт «Свидание?»');
+        fd.append('message', 'Тестовое письмо с origin https://demidovcyrill.github.io: ' + new Date().toISOString());
+        fd.append('botcheck', '');
+        const response = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: fd });
+        const text = await response.text();
+        out.textContent = 'STATUS ' + response.status + ' OK ' + response.ok + '\n\n' + text.slice(0, 800);
+      } catch (error) {
+        out.textContent = 'ERROR ' + String(error);
+      }
+    })();
+  </script>
+</body>
+</html>

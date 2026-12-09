@@ -1,0 +1,4 @@
+# Папка под необязательные локальные шрифты.
+# По умолчанию сайт использует системный стек как в Telegram Web:
+# -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif.
+# Ничего скачивать не нужно — вёрстка работает офлайн.

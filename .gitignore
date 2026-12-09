@@ -1,0 +1,25 @@
+# --- IDE / редакторы ---
+.idea/
+.vscode/
+*.iml
+
+# --- Node.js (на случай, если понадобится локальный тултинг) ---
+node_modules/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# --- Системный мусор ---
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+
+# --- Временные файлы проверки вёрстки (QA-скриншоты, тестовые страницы) ---
+.qa/
+_qa.html
+_qa-*.js
+
+# --- Служебное ---
+*.log

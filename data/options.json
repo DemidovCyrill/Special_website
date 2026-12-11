@@ -1,0 +1,910 @@
+{
+  "dates": [
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-19"
+  ],
+  "categories": {
+    "cinema": {
+      "label": "Кино",
+      "emoji": "🎬",
+      "fields": [
+        {
+          "key": "cinema",
+          "label": "Кинотеатр"
+        },
+        {
+          "key": "time",
+          "label": "Время"
+        },
+        {
+          "key": "duration",
+          "label": "Продолжительность"
+        }
+      ],
+      "items": [
+        {
+          "id": "cinema-1",
+          "date": "2026-12-14",
+          "title": "Амели",
+          "cinema": "Художественный",
+          "time": "19:30",
+          "duration": "2 ч 2 мин",
+          "link": "https://www.kinopoisk.ru/index.php?kp_query=%D0%90%D0%BC%D0%B5%D0%BB%D0%B8"
+        },
+        {
+          "id": "cinema-2",
+          "date": "2026-12-14",
+          "title": "Ла-Ла Ленд",
+          "cinema": "Пионер",
+          "time": "20:00",
+          "duration": "2 ч 8 мин",
+          "link": "https://www.kinopoisk.ru/index.php?kp_query=%D0%9B%D0%B0-%D0%9B%D0%B0%20%D0%9B%D0%B5%D0%BD%D0%B4"
+        },
+        {
+          "id": "cinema-3",
+          "date": "2026-12-15",
+          "title": "До встречи с тобой",
+          "cinema": "Формула Кино",
+          "time": "18:40",
+          "duration": "1 ч 50 мин",
+          "link": "https://www.kinopoisk.ru/index.php?kp_query=%D0%94%D0%BE%20%D0%B2%D1%81%D1%82%D1%80%D0%B5%D1%87%D0%B8%20%D1%81%20%D1%82%D0%BE%D0%B1%D0%BE%D0%B9"
+        },
+        {
+          "id": "cinema-4",
+          "date": "2026-12-15",
+          "title": "500 дней лета",
+          "cinema": "Иллюзион",
+          "time": "19:10",
+          "duration": "1 ч 35 мин",
+          "link": "https://www.kinopoisk.ru/index.php?kp_query=500%20%D0%B4%D0%BD%D0%B5%D0%B9%20%D0%BB%D0%B5%D1%82%D0%B0"
+        },
+        {
+          "id": "cinema-5",
+          "date": "2026-12-16",
+          "title": "Гордость и предубеждение",
+          "cinema": "Октябрь",
+          "time": "18:20",
+          "duration": "2 ч 9 мин",
+          "link": "https://www.kinopoisk.ru/index.php?kp_query=%D0%93%D0%BE%D1%80%D0%B4%D0%BE%D1%81%D1%82%D1%8C%20%D0%B8%20%D0%BF%D1%80%D0%B5%D0%B4%D1%83%D0%B1%D0%B5%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5"
+        },
+        {
+          "id": "cinema-6",
+          "date": "2026-12-16",
+          "title": "Реальная любовь",
+          "cinema": "КАРО",
+          "time": "21:00",
+          "duration": "2 ч 15 мин",
+          "link": "https://www.kinopoisk.ru/index.php?kp_query=%D0%A0%D0%B5%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D0%BB%D1%8E%D0%B1%D0%BE%D0%B2%D1%8C"
+        },
+        {
+          "id": "cinema-7",
+          "date": "2026-12-17",
+          "title": "Римские каникулы",
+          "cinema": "Художественный",
+          "time": "17:30",
+          "duration": "1 ч 58 мин",
+          "link": "https://www.kinopoisk.ru/index.php?kp_query=%D0%A0%D0%B8%D0%BC%D1%81%D0%BA%D0%B8%D0%B5%20%D0%BA%D0%B0%D0%BD%D0%B8%D0%BA%D1%83%D0%BB%D1%8B"
+        },
+        {
+          "id": "cinema-8",
+          "date": "2026-12-17",
+          "title": "Завтрак у Тиффани",
+          "cinema": "Пионер",
+          "time": "19:00",
+          "duration": "1 ч 55 мин",
+          "link": "https://www.kinopoisk.ru/index.php?kp_query=%D0%97%D0%B0%D0%B2%D1%82%D1%80%D0%B0%D0%BA%20%D1%83%20%D0%A2%D0%B8%D1%84%D1%84%D0%B0%D0%BD%D0%B8"
+        },
+        {
+          "id": "cinema-9",
+          "date": "2026-12-18",
+          "title": "Вечное сияние чистого разума",
+          "cinema": "Иллюзион",
+          "time": "20:30",
+          "duration": "1 ч 48 мин",
+          "link": "https://www.kinopoisk.ru/index.php?kp_query=%D0%92%D0%B5%D1%87%D0%BD%D0%BE%D0%B5%20%D1%81%D0%B8%D1%8F%D0%BD%D0%B8%D0%B5%20%D1%87%D0%B8%D1%81%D1%82%D0%BE%D0%B3%D0%BE%20%D1%80%D0%B0%D0%B7%D1%83%D0%BC%D0%B0"
+        },
+        {
+          "id": "cinema-10",
+          "date": "2026-12-18",
+          "title": "Один дома",
+          "cinema": "КАРО",
+          "time": "16:00",
+          "duration": "1 ч 43 мин",
+          "link": "https://www.kinopoisk.ru/index.php?kp_query=%D0%9E%D0%B4%D0%B8%D0%BD%20%D0%B4%D0%BE%D0%BC%D0%B0"
+        },
+        {
+          "id": "cinema-11",
+          "date": "2026-12-19",
+          "title": "Великий Гэтсби",
+          "cinema": "Октябрь",
+          "time": "20:15",
+          "duration": "2 ч 23 мин",
+          "link": "https://www.kinopoisk.ru/index.php?kp_query=%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%B8%D0%B9%20%D0%93%D1%8D%D1%82%D1%81%D0%B1%D0%B8"
+        },
+        {
+          "id": "cinema-12",
+          "date": "2026-12-19",
+          "title": "Ночь в музее",
+          "cinema": "Формула Кино",
+          "time": "17:00",
+          "duration": "1 ч 48 мин",
+          "link": "https://www.kinopoisk.ru/index.php?kp_query=%D0%9D%D0%BE%D1%87%D1%8C%20%D0%B2%20%D0%BC%D1%83%D0%B7%D0%B5%D0%B5"
+        }
+      ]
+    },
+    "restaurant": {
+      "label": "Ресторан",
+      "emoji": "🍽️",
+      "fields": [
+        {
+          "key": "cuisine",
+          "label": "Кухня"
+        },
+        {
+          "key": "address",
+          "label": "Адрес"
+        },
+        {
+          "key": "time",
+          "label": "Время"
+        }
+      ],
+      "items": [
+        {
+          "id": "restaurant-1",
+          "date": "2026-12-14",
+          "title": "Оливетта",
+          "cuisine": "Итальянская",
+          "address": "Большая Дмитровка, 4",
+          "time": "19:00",
+          "link": "https://yandex.ru/maps/?text=%D0%9E%D0%BB%D0%B8%D0%B2%D0%B5%D1%82%D1%82%D0%B0%2C%20%D0%91%D0%BE%D0%BB%D1%8C%D1%88%D0%B0%D1%8F%20%D0%94%D0%BC%D0%B8%D1%82%D1%80%D0%BE%D0%B2%D0%BA%D0%B0%2C%204%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "restaurant-2",
+          "date": "2026-12-14",
+          "title": "Тануки",
+          "cuisine": "Японская",
+          "address": "Покровка, 17",
+          "time": "19:30",
+          "link": "https://yandex.ru/maps/?text=%D0%A2%D0%B0%D0%BD%D1%83%D0%BA%D0%B8%2C%20%D0%9F%D0%BE%D0%BA%D1%80%D0%BE%D0%B2%D0%BA%D0%B0%2C%2017%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "restaurant-3",
+          "date": "2026-12-15",
+          "title": "Тифлис",
+          "cuisine": "Грузинская",
+          "address": "Никитский бульвар, 7",
+          "time": "20:00",
+          "link": "https://yandex.ru/maps/?text=%D0%A2%D0%B8%D1%84%D0%BB%D0%B8%D1%81%2C%20%D0%9D%D0%B8%D0%BA%D0%B8%D1%82%D1%81%D0%BA%D0%B8%D0%B9%20%D0%B1%D1%83%D0%BB%D1%8C%D0%B2%D0%B0%D1%80%2C%207%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "restaurant-4",
+          "date": "2026-12-15",
+          "title": "Пушкин",
+          "cuisine": "Русская",
+          "address": "Тверской бульвар, 26",
+          "time": "19:00",
+          "link": "https://yandex.ru/maps/?text=%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD%2C%20%D0%A2%D0%B2%D0%B5%D1%80%D1%81%D0%BA%D0%BE%D0%B9%20%D0%B1%D1%83%D0%BB%D1%8C%D0%B2%D0%B0%D1%80%2C%2026%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "restaurant-5",
+          "date": "2026-12-16",
+          "title": "Каса Агуа",
+          "cuisine": "Мексиканская",
+          "address": "Кузнецкий мост, 19",
+          "time": "20:30",
+          "link": "https://yandex.ru/maps/?text=%D0%9A%D0%B0%D1%81%D0%B0%20%D0%90%D0%B3%D1%83%D0%B0%2C%20%D0%9A%D1%83%D0%B7%D0%BD%D0%B5%D1%86%D0%BA%D0%B8%D0%B9%20%D0%BC%D0%BE%D1%81%D1%82%2C%2019%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "restaurant-6",
+          "date": "2026-12-16",
+          "title": "Дзе",
+          "cuisine": "Японская",
+          "address": "Мясницкая, 13",
+          "time": "19:15",
+          "link": "https://yandex.ru/maps/?text=%D0%94%D0%B7%D0%B5%2C%20%D0%9C%D1%8F%D1%81%D0%BD%D0%B8%D1%86%D0%BA%D0%B0%D1%8F%2C%2013%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "restaurant-7",
+          "date": "2026-12-17",
+          "title": "Форно",
+          "cuisine": "Итальянская",
+          "address": "Малая Бронная, 21",
+          "time": "18:45",
+          "link": "https://yandex.ru/maps/?text=%D0%A4%D0%BE%D1%80%D0%BD%D0%BE%2C%20%D0%9C%D0%B0%D0%BB%D0%B0%D1%8F%20%D0%91%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F%2C%2021%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "restaurant-8",
+          "date": "2026-12-17",
+          "title": "Хачапури и вино",
+          "cuisine": "Грузинская",
+          "address": "Арбат, 24",
+          "time": "20:00",
+          "link": "https://yandex.ru/maps/?text=%D0%A5%D0%B0%D1%87%D0%B0%D0%BF%D1%83%D1%80%D0%B8%20%D0%B8%20%D0%B2%D0%B8%D0%BD%D0%BE%2C%20%D0%90%D1%80%D0%B1%D0%B0%D1%82%2C%2024%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "restaurant-9",
+          "date": "2026-12-18",
+          "title": "Вареничная №1",
+          "cuisine": "Русская",
+          "address": "Никольская, 10",
+          "time": "18:30",
+          "link": "https://yandex.ru/maps/?text=%D0%92%D0%B0%D1%80%D0%B5%D0%BD%D0%B8%D1%87%D0%BD%D0%B0%D1%8F%20%E2%84%961%2C%20%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D1%8C%D1%81%D0%BA%D0%B0%D1%8F%2C%2010%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "restaurant-10",
+          "date": "2026-12-18",
+          "title": "Чили",
+          "cuisine": "Мексиканская",
+          "address": "Пятницкая, 25",
+          "time": "19:45",
+          "link": "https://yandex.ru/maps/?text=%D0%A7%D0%B8%D0%BB%D0%B8%2C%20%D0%9F%D1%8F%D1%82%D0%BD%D0%B8%D1%86%D0%BA%D0%B0%D1%8F%2C%2025%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "restaurant-11",
+          "date": "2026-12-19",
+          "title": "Азиатский квартал",
+          "cuisine": "Азиатская",
+          "address": "Кутузовский проспект, 12",
+          "time": "20:15",
+          "link": "https://yandex.ru/maps/?text=%D0%90%D0%B7%D0%B8%D0%B0%D1%82%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BA%D0%B2%D0%B0%D1%80%D1%82%D0%B0%D0%BB%2C%20%D0%9A%D1%83%D1%82%D1%83%D0%B7%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%2C%2012%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "restaurant-12",
+          "date": "2026-12-19",
+          "title": "Тай-Тай",
+          "cuisine": "Азиатская",
+          "address": "Сретенка, 9",
+          "time": "18:50",
+          "link": "https://yandex.ru/maps/?text=%D0%A2%D0%B0%D0%B9-%D0%A2%D0%B0%D0%B9%2C%20%D0%A1%D1%80%D0%B5%D1%82%D0%B5%D0%BD%D0%BA%D0%B0%2C%209%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "restaurant-13",
+          "date": "2026-12-14",
+          "title": "Bake It",
+          "cuisine": "Только десерты",
+          "address": "Малая Бронная, 8",
+          "time": "17:30",
+          "link": "https://yandex.ru/maps/?text=Bake%20It%2C%20%D0%9C%D0%B0%D0%BB%D0%B0%D1%8F%20%D0%91%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F%2C%208%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "restaurant-14",
+          "date": "2026-12-17",
+          "title": "Пломбир",
+          "cuisine": "Только десерты",
+          "address": "Патриаршие пруды, 5",
+          "time": "18:00",
+          "link": "https://yandex.ru/maps/?text=%D0%9F%D0%BB%D0%BE%D0%BC%D0%B1%D0%B8%D1%80%2C%20%D0%9F%D0%B0%D1%82%D1%80%D0%B8%D0%B0%D1%80%D1%88%D0%B8%D0%B5%20%D0%BF%D1%80%D1%83%D0%B4%D1%8B%2C%205%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        }
+      ]
+    },
+    "games": {
+      "label": "Игры на планшете",
+      "emoji": "🎲",
+      "fields": [
+        {
+          "key": "place",
+          "label": "Место"
+        },
+        {
+          "key": "time",
+          "label": "Время"
+        },
+        {
+          "key": "duration",
+          "label": "Сколько играем"
+        }
+      ],
+      "items": [
+        {
+          "id": "games-1",
+          "date": "2026-12-14",
+          "title": "Каркассон",
+          "place": "Мосигра, Арбат",
+          "time": "19:00",
+          "duration": "1 ч",
+          "link": "https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%B8%D0%B3%D1%80%D0%B0%2C%20%D0%90%D1%80%D0%B1%D0%B0%D1%82%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "games-2",
+          "date": "2026-12-14",
+          "title": "Диксит",
+          "place": "Настольная лавка, Покровка",
+          "time": "20:00",
+          "duration": "1,5 ч",
+          "link": "https://yandex.ru/maps/?text=%D0%9D%D0%B0%D1%81%D1%82%D0%BE%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D0%BB%D0%B0%D0%B2%D0%BA%D0%B0%2C%20%D0%9F%D0%BE%D0%BA%D1%80%D0%BE%D0%B2%D0%BA%D0%B0%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "games-3",
+          "date": "2026-12-15",
+          "title": "Имаджинариум",
+          "place": "Циферблат, Покровка",
+          "time": "19:30",
+          "duration": "2 ч",
+          "link": "https://yandex.ru/maps/?text=%D0%A6%D0%B8%D1%84%D0%B5%D1%80%D0%B1%D0%BB%D0%B0%D1%82%2C%20%D0%9F%D0%BE%D0%BA%D1%80%D0%BE%D0%B2%D0%BA%D0%B0%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "games-4",
+          "date": "2026-12-15",
+          "title": "Кодовые имена",
+          "place": "Зона комфорта, Тверская",
+          "time": "18:30",
+          "duration": "1 ч",
+          "link": "https://yandex.ru/maps/?text=%D0%97%D0%BE%D0%BD%D0%B0%20%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82%D0%B0%2C%20%D0%A2%D0%B2%D0%B5%D1%80%D1%81%D0%BA%D0%B0%D1%8F%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "games-5",
+          "date": "2026-12-16",
+          "title": "Манчкин",
+          "place": "Мосигра, Арбат",
+          "time": "20:30",
+          "duration": "1,5 ч",
+          "link": "https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%B8%D0%B3%D1%80%D0%B0%2C%20%D0%90%D1%80%D0%B1%D0%B0%D1%82%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "games-6",
+          "date": "2026-12-16",
+          "title": "Азул",
+          "place": "Настольная лавка, Покровка",
+          "time": "19:15",
+          "duration": "1 ч",
+          "link": "https://yandex.ru/maps/?text=%D0%9D%D0%B0%D1%81%D1%82%D0%BE%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D0%BB%D0%B0%D0%B2%D0%BA%D0%B0%2C%20%D0%9F%D0%BE%D0%BA%D1%80%D0%BE%D0%B2%D0%BA%D0%B0%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "games-7",
+          "date": "2026-12-17",
+          "title": "Сплендор",
+          "place": "Кубик, Мясницкая",
+          "time": "20:00",
+          "duration": "1 ч",
+          "link": "https://yandex.ru/maps/?text=%D0%9A%D1%83%D0%B1%D0%B8%D0%BA%2C%20%D0%9C%D1%8F%D1%81%D0%BD%D0%B8%D1%86%D0%BA%D0%B0%D1%8F%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "games-8",
+          "date": "2026-12-17",
+          "title": "Билет на поезд",
+          "place": "Циферблат, Покровка",
+          "time": "18:45",
+          "duration": "1,5 ч",
+          "link": "https://yandex.ru/maps/?text=%D0%A6%D0%B8%D1%84%D0%B5%D1%80%D0%B1%D0%BB%D0%B0%D1%82%2C%20%D0%9F%D0%BE%D0%BA%D1%80%D0%BE%D0%B2%D0%BA%D0%B0%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "games-9",
+          "date": "2026-12-18",
+          "title": "7 чудес",
+          "place": "Зона комфорта, Тверская",
+          "time": "19:00",
+          "duration": "1,5 ч",
+          "link": "https://yandex.ru/maps/?text=%D0%97%D0%BE%D0%BD%D0%B0%20%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82%D0%B0%2C%20%D0%A2%D0%B2%D0%B5%D1%80%D1%81%D0%BA%D0%B0%D1%8F%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "games-10",
+          "date": "2026-12-18",
+          "title": "Дженга",
+          "place": "Кубик, Мясницкая",
+          "time": "20:15",
+          "duration": "45 мин",
+          "link": "https://yandex.ru/maps/?text=%D0%9A%D1%83%D0%B1%D0%B8%D0%BA%2C%20%D0%9C%D1%8F%D1%81%D0%BD%D0%B8%D1%86%D0%BA%D0%B0%D1%8F%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "games-11",
+          "date": "2026-12-19",
+          "title": "Уно",
+          "place": "Мосигра, Арбат",
+          "time": "17:30",
+          "duration": "30 мин",
+          "link": "https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%B8%D0%B3%D1%80%D0%B0%2C%20%D0%90%D1%80%D0%B1%D0%B0%D1%82%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "games-12",
+          "date": "2026-12-19",
+          "title": "Шакал",
+          "place": "Настольная лавка, Покровка",
+          "time": "19:45",
+          "duration": "2 ч",
+          "link": "https://yandex.ru/maps/?text=%D0%9D%D0%B0%D1%81%D1%82%D0%BE%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D0%BB%D0%B0%D0%B2%D0%BA%D0%B0%2C%20%D0%9F%D0%BE%D0%BA%D1%80%D0%BE%D0%B2%D0%BA%D0%B0%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        }
+      ]
+    },
+    "expo": {
+      "label": "Выставка",
+      "emoji": "🖼️",
+      "fields": [
+        {
+          "key": "museum",
+          "label": "Музей"
+        },
+        {
+          "key": "time",
+          "label": "Время"
+        },
+        {
+          "key": "until",
+          "label": "До"
+        }
+      ],
+      "items": [
+        {
+          "id": "expo-1",
+          "date": "2026-12-14",
+          "title": "Вселенная Пушкина",
+          "museum": "Пушкинский музей",
+          "time": "12:00",
+          "until": "15 марта",
+          "link": "https://pushkinmuseum.art/"
+        },
+        {
+          "id": "expo-2",
+          "date": "2026-12-14",
+          "title": "Русский авангард",
+          "museum": "Третьяковская галерея",
+          "time": "13:00",
+          "until": "20 января",
+          "link": "https://www.tretyakovgallery.ru/"
+        },
+        {
+          "id": "expo-3",
+          "date": "2026-12-15",
+          "title": "Точка опоры",
+          "museum": "Винзавод",
+          "time": "15:00",
+          "until": "28 декабря",
+          "link": "https://www.winzavod.ru/"
+        },
+        {
+          "id": "expo-4",
+          "date": "2026-12-15",
+          "title": "Москва и москвичи",
+          "museum": "Музей Москвы",
+          "time": "12:30",
+          "until": "1 февраля",
+          "link": "https://mosmuseum.ru/"
+        },
+        {
+          "id": "expo-5",
+          "date": "2026-12-16",
+          "title": "Искусство книги",
+          "museum": "Еврейский музей",
+          "time": "14:00",
+          "until": "10 января",
+          "link": "https://www.jewish-museum.ru/"
+        },
+        {
+          "id": "expo-6",
+          "date": "2026-12-16",
+          "title": "Время мечтать",
+          "museum": "Гараж",
+          "time": "16:00",
+          "until": "15 февраля",
+          "link": "https://garagemca.org/"
+        },
+        {
+          "id": "expo-7",
+          "date": "2026-12-17",
+          "title": "Импрессионисты",
+          "museum": "Пушкинский музей",
+          "time": "11:30",
+          "until": "22 декабря",
+          "link": "https://pushkinmuseum.art/"
+        },
+        {
+          "id": "expo-8",
+          "date": "2026-12-17",
+          "title": "Передвижники",
+          "museum": "Третьяковская галерея",
+          "time": "14:30",
+          "until": "30 января",
+          "link": "https://www.tretyakovgallery.ru/"
+        },
+        {
+          "id": "expo-9",
+          "date": "2026-12-18",
+          "title": "Новая фотография",
+          "museum": "Винзавод",
+          "time": "17:00",
+          "until": "12 января",
+          "link": "https://www.winzavod.ru/"
+        },
+        {
+          "id": "expo-10",
+          "date": "2026-12-18",
+          "title": "Городские истории",
+          "museum": "Музей Москвы",
+          "time": "13:30",
+          "until": "5 февраля",
+          "link": "https://mosmuseum.ru/"
+        },
+        {
+          "id": "expo-11",
+          "date": "2026-12-19",
+          "title": "Тишина",
+          "museum": "Гараж",
+          "time": "15:30",
+          "until": "20 января",
+          "link": "https://garagemca.org/"
+        },
+        {
+          "id": "expo-12",
+          "date": "2026-12-19",
+          "title": "Бумага",
+          "museum": "Еврейский музей",
+          "time": "12:00",
+          "until": "28 декабря",
+          "link": "https://www.jewish-museum.ru/"
+        }
+      ]
+    },
+    "walk": {
+      "label": "Прогулка",
+      "emoji": "🌳",
+      "fields": [
+        {
+          "key": "place",
+          "label": "Место"
+        },
+        {
+          "key": "time",
+          "label": "Время"
+        },
+        {
+          "key": "duration",
+          "label": "Длительность"
+        }
+      ],
+      "items": [
+        {
+          "id": "walk-1",
+          "date": "2026-12-14",
+          "title": "Патриаршие пруды",
+          "place": "Патриаршие пруды",
+          "time": "18:00",
+          "duration": "1 ч",
+          "link": "https://yandex.ru/maps/?text=%D0%9F%D0%B0%D1%82%D1%80%D0%B8%D0%B0%D1%80%D1%88%D0%B8%D0%B5%20%D0%BF%D1%80%D1%83%D0%B4%D1%8B%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "walk-2",
+          "date": "2026-12-14",
+          "title": "Парк Горького",
+          "place": "Парк Горького",
+          "time": "17:30",
+          "duration": "2 ч",
+          "link": "https://yandex.ru/maps/?text=%D0%9F%D0%B0%D1%80%D0%BA%20%D0%93%D0%BE%D1%80%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "walk-3",
+          "date": "2026-12-15",
+          "title": "Коломенское",
+          "place": "Музей-заповедник Коломенское",
+          "time": "14:00",
+          "duration": "2,5 ч",
+          "link": "https://yandex.ru/maps/?text=%D0%9C%D1%83%D0%B7%D0%B5%D0%B9-%D0%B7%D0%B0%D0%BF%D0%BE%D0%B2%D0%B5%D0%B4%D0%BD%D0%B8%D0%BA%20%D0%9A%D0%BE%D0%BB%D0%BE%D0%BC%D0%B5%D0%BD%D1%81%D0%BA%D0%BE%D0%B5%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "walk-4",
+          "date": "2026-12-15",
+          "title": "Зарядье",
+          "place": "Парк Зарядье",
+          "time": "19:00",
+          "duration": "1 ч",
+          "link": "https://yandex.ru/maps/?text=%D0%9F%D0%B0%D1%80%D0%BA%20%D0%97%D0%B0%D1%80%D1%8F%D0%B4%D1%8C%D0%B5%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "walk-5",
+          "date": "2026-12-16",
+          "title": "ВДНХ",
+          "place": "ВДНХ",
+          "time": "16:00",
+          "duration": "2 ч",
+          "link": "https://yandex.ru/maps/?text=%D0%92%D0%94%D0%9D%D0%A5%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "walk-6",
+          "date": "2026-12-16",
+          "title": "Никитский бульвар",
+          "place": "Никитский бульвар",
+          "time": "18:30",
+          "duration": "1 ч",
+          "link": "https://yandex.ru/maps/?text=%D0%9D%D0%B8%D0%BA%D0%B8%D1%82%D1%81%D0%BA%D0%B8%D0%B9%20%D0%B1%D1%83%D0%BB%D1%8C%D0%B2%D0%B0%D1%80%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "walk-7",
+          "date": "2026-12-17",
+          "title": "Нескучный сад",
+          "place": "Нескучный сад",
+          "time": "15:00",
+          "duration": "1,5 ч",
+          "link": "https://yandex.ru/maps/?text=%D0%9D%D0%B5%D1%81%D0%BA%D1%83%D1%87%D0%BD%D1%8B%D0%B9%20%D1%81%D0%B0%D0%B4%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "walk-8",
+          "date": "2026-12-17",
+          "title": "Китай-город",
+          "place": "Китай-город",
+          "time": "17:00",
+          "duration": "1,5 ч",
+          "link": "https://yandex.ru/maps/?text=%D0%9A%D0%B8%D1%82%D0%B0%D0%B9-%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "walk-9",
+          "date": "2026-12-18",
+          "title": "Сокольники",
+          "place": "Парк Сокольники",
+          "time": "13:00",
+          "duration": "2 ч",
+          "link": "https://yandex.ru/maps/?text=%D0%9F%D0%B0%D1%80%D0%BA%20%D0%A1%D0%BE%D0%BA%D0%BE%D0%BB%D1%8C%D0%BD%D0%B8%D0%BA%D0%B8%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "walk-10",
+          "date": "2026-12-18",
+          "title": "Патриаршие переулки",
+          "place": "Патриаршие переулки",
+          "time": "20:00",
+          "duration": "45 мин",
+          "link": "https://yandex.ru/maps/?text=%D0%9F%D0%B0%D1%82%D1%80%D0%B8%D0%B0%D1%80%D1%88%D0%B8%D0%B5%20%D0%BF%D0%B5%D1%80%D0%B5%D1%83%D0%BB%D0%BA%D0%B8%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "walk-11",
+          "date": "2026-12-19",
+          "title": "Воробьёвы горы",
+          "place": "Воробьёвы горы",
+          "time": "16:30",
+          "duration": "1,5 ч",
+          "link": "https://yandex.ru/maps/?text=%D0%92%D0%BE%D1%80%D0%BE%D0%B1%D1%8C%D1%91%D0%B2%D1%8B%20%D0%B3%D0%BE%D1%80%D1%8B%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "walk-12",
+          "date": "2026-12-19",
+          "title": "Музеон",
+          "place": "Парк Музеон",
+          "time": "19:30",
+          "duration": "1 ч",
+          "link": "https://yandex.ru/maps/?text=%D0%9F%D0%B0%D1%80%D0%BA%20%D0%9C%D1%83%D0%B7%D0%B5%D0%BE%D0%BD%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        }
+      ]
+    },
+    "coffee": {
+      "label": "Кофе и десерты",
+      "emoji": "☕",
+      "fields": [
+        {
+          "key": "address",
+          "label": "Адрес"
+        },
+        {
+          "key": "time",
+          "label": "Время"
+        }
+      ],
+      "items": [
+        {
+          "id": "coffee-1",
+          "date": "2026-12-14",
+          "title": "Surf Coffee",
+          "address": "Покровка, 12",
+          "time": "18:00",
+          "link": "https://yandex.ru/maps/?text=Surf%20Coffee%2C%20%D0%9F%D0%BE%D0%BA%D1%80%D0%BE%D0%B2%D0%BA%D0%B0%2C%2012%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "coffee-2",
+          "date": "2026-12-14",
+          "title": "Bake It",
+          "address": "Малая Бронная, 8",
+          "time": "17:30",
+          "link": "https://yandex.ru/maps/?text=Bake%20It%2C%20%D0%9C%D0%B0%D0%BB%D0%B0%D1%8F%20%D0%91%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F%2C%208%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "coffee-3",
+          "date": "2026-12-15",
+          "title": "Tasty Coffee",
+          "address": "Кузнецкий мост, 7",
+          "time": "19:00",
+          "link": "https://yandex.ru/maps/?text=Tasty%20Coffee%2C%20%D0%9A%D1%83%D0%B7%D0%BD%D0%B5%D1%86%D0%BA%D0%B8%D0%B9%20%D0%BC%D0%BE%D1%81%D1%82%2C%207%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "coffee-4",
+          "date": "2026-12-15",
+          "title": "Кооператив Чёрный",
+          "address": "Патриаршие пруды, 4",
+          "time": "20:00",
+          "link": "https://yandex.ru/maps/?text=%D0%9A%D0%BE%D0%BE%D0%BF%D0%B5%D1%80%D0%B0%D1%82%D0%B8%D0%B2%20%D0%A7%D1%91%D1%80%D0%BD%D1%8B%D0%B9%2C%20%D0%9F%D0%B0%D1%82%D1%80%D0%B8%D0%B0%D1%80%D1%88%D0%B8%D0%B5%20%D0%BF%D1%80%D1%83%D0%B4%D1%8B%2C%204%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "coffee-5",
+          "date": "2026-12-16",
+          "title": "Буше",
+          "address": "Никитский бульвар, 12",
+          "time": "16:30",
+          "link": "https://yandex.ru/maps/?text=%D0%91%D1%83%D1%88%D0%B5%2C%20%D0%9D%D0%B8%D0%BA%D0%B8%D1%82%D1%81%D0%BA%D0%B8%D0%B9%20%D0%B1%D1%83%D0%BB%D1%8C%D0%B2%D0%B0%D1%80%2C%2012%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "coffee-6",
+          "date": "2026-12-16",
+          "title": "Гарсон",
+          "address": "Арбат, 25",
+          "time": "18:30",
+          "link": "https://yandex.ru/maps/?text=%D0%93%D0%B0%D1%80%D1%81%D0%BE%D0%BD%2C%20%D0%90%D1%80%D0%B1%D0%B0%D1%82%2C%2025%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "coffee-7",
+          "date": "2026-12-17",
+          "title": "Skuratov Coffee",
+          "address": "Кузнецкий мост, 11",
+          "time": "19:30",
+          "link": "https://yandex.ru/maps/?text=Skuratov%20Coffee%2C%20%D0%9A%D1%83%D0%B7%D0%BD%D0%B5%D1%86%D0%BA%D0%B8%D0%B9%20%D0%BC%D0%BE%D1%81%D1%82%2C%2011%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "coffee-8",
+          "date": "2026-12-17",
+          "title": "One Price Coffee",
+          "address": "Тверская, 18",
+          "time": "17:00",
+          "link": "https://yandex.ru/maps/?text=One%20Price%20Coffee%2C%20%D0%A2%D0%B2%D0%B5%D1%80%D1%81%D0%BA%D0%B0%D1%8F%2C%2018%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "coffee-9",
+          "date": "2026-12-18",
+          "title": "Cofix",
+          "address": "Никольская, 8",
+          "time": "18:15",
+          "link": "https://yandex.ru/maps/?text=Cofix%2C%20%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D1%8C%D1%81%D0%BA%D0%B0%D1%8F%2C%208%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "coffee-10",
+          "date": "2026-12-18",
+          "title": "Кофемания",
+          "address": "Большая Дмитровка, 9",
+          "time": "20:15",
+          "link": "https://yandex.ru/maps/?text=%D0%9A%D0%BE%D1%84%D0%B5%D0%BC%D0%B0%D0%BD%D0%B8%D1%8F%2C%20%D0%91%D0%BE%D0%BB%D1%8C%D1%88%D0%B0%D1%8F%20%D0%94%D0%BC%D0%B8%D1%82%D1%80%D0%BE%D0%B2%D0%BA%D0%B0%2C%209%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "coffee-11",
+          "date": "2026-12-19",
+          "title": "Schastye",
+          "address": "Патриаршие пруды, 7",
+          "time": "16:00",
+          "link": "https://yandex.ru/maps/?text=Schastye%2C%20%D0%9F%D0%B0%D1%82%D1%80%D0%B8%D0%B0%D1%80%D1%88%D0%B8%D0%B5%20%D0%BF%D1%80%D1%83%D0%B4%D1%8B%2C%207%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "coffee-12",
+          "date": "2026-12-19",
+          "title": "Espresso",
+          "address": "Зарядье, 1",
+          "time": "19:45",
+          "link": "https://yandex.ru/maps/?text=Espresso%2C%20%D0%97%D0%B0%D1%80%D1%8F%D0%B4%D1%8C%D0%B5%2C%201%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        }
+      ]
+    },
+    "bowling": {
+      "label": "Боулинг",
+      "emoji": "🎳",
+      "fields": [
+        {
+          "key": "place",
+          "label": "Место"
+        },
+        {
+          "key": "time",
+          "label": "Время"
+        },
+        {
+          "key": "duration",
+          "label": "Длительность"
+        }
+      ],
+      "items": [
+        {
+          "id": "bowling-1",
+          "date": "2026-12-14",
+          "title": "Космик",
+          "place": "Ходынка",
+          "time": "19:00",
+          "duration": "1 ч",
+          "link": "https://yandex.ru/maps/?text=%D0%A5%D0%BE%D0%B4%D1%8B%D0%BD%D0%BA%D0%B0%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "bowling-2",
+          "date": "2026-12-14",
+          "title": "Планета Боулинг",
+          "place": "Белорусская",
+          "time": "20:00",
+          "duration": "1,5 ч",
+          "link": "https://yandex.ru/maps/?text=%D0%91%D0%B5%D0%BB%D0%BE%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "bowling-3",
+          "date": "2026-12-15",
+          "title": "Jam Club",
+          "place": "Сокол",
+          "time": "18:30",
+          "duration": "1 ч",
+          "link": "https://yandex.ru/maps/?text=%D0%A1%D0%BE%D0%BA%D0%BE%D0%BB%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "bowling-4",
+          "date": "2026-12-15",
+          "title": "Боулинг-клуб",
+          "place": "Марьино",
+          "time": "19:30",
+          "duration": "1,5 ч",
+          "link": "https://yandex.ru/maps/?text=%D0%9C%D0%B0%D1%80%D1%8C%D0%B8%D0%BD%D0%BE%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "bowling-5",
+          "date": "2026-12-16",
+          "title": "Космик",
+          "place": "Мякинино",
+          "time": "20:15",
+          "duration": "1 ч",
+          "link": "https://yandex.ru/maps/?text=%D0%9C%D1%8F%D0%BA%D0%B8%D0%BD%D0%B8%D0%BD%D0%BE%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "bowling-6",
+          "date": "2026-12-16",
+          "title": "Планета Боулинг",
+          "place": "Курская",
+          "time": "17:45",
+          "duration": "1 ч",
+          "link": "https://yandex.ru/maps/?text=%D0%9A%D1%83%D1%80%D1%81%D0%BA%D0%B0%D1%8F%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "bowling-7",
+          "date": "2026-12-17",
+          "title": "Jam Club",
+          "place": "Тверская",
+          "time": "21:00",
+          "duration": "1,5 ч",
+          "link": "https://yandex.ru/maps/?text=%D0%A2%D0%B2%D0%B5%D1%80%D1%81%D0%BA%D0%B0%D1%8F%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "bowling-8",
+          "date": "2026-12-17",
+          "title": "Боулинг-клуб",
+          "place": "Кузьминки",
+          "time": "18:00",
+          "duration": "1 ч",
+          "link": "https://yandex.ru/maps/?text=%D0%9A%D1%83%D0%B7%D1%8C%D0%BC%D0%B8%D0%BD%D0%BA%D0%B8%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "bowling-9",
+          "date": "2026-12-18",
+          "title": "Космик",
+          "place": "Авиамоторная",
+          "time": "19:15",
+          "duration": "1,5 ч",
+          "link": "https://yandex.ru/maps/?text=%D0%90%D0%B2%D0%B8%D0%B0%D0%BC%D0%BE%D1%82%D0%BE%D1%80%D0%BD%D0%B0%D1%8F%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "bowling-10",
+          "date": "2026-12-18",
+          "title": "Планета Боулинг",
+          "place": "Химки",
+          "time": "20:30",
+          "duration": "1 ч",
+          "link": "https://yandex.ru/maps/?text=%D0%A5%D0%B8%D0%BC%D0%BA%D0%B8%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "bowling-11",
+          "date": "2026-12-19",
+          "title": "Jam Club",
+          "place": "Профсоюзная",
+          "time": "17:30",
+          "duration": "1 ч",
+          "link": "https://yandex.ru/maps/?text=%D0%9F%D1%80%D0%BE%D1%84%D1%81%D0%BE%D1%8E%D0%B7%D0%BD%D0%B0%D1%8F%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        },
+        {
+          "id": "bowling-12",
+          "date": "2026-12-19",
+          "title": "Боулинг-клуб",
+          "place": "Отрадное",
+          "time": "19:45",
+          "duration": "1,5 ч",
+          "link": "https://yandex.ru/maps/?text=%D0%9E%D1%82%D1%80%D0%B0%D0%B4%D0%BD%D0%BE%D0%B5%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+        }
+      ]
+    }
+  }
+}

@@ -22,19 +22,13 @@
   const POINTER_ANGLE = -Math.PI / 2;
   const START_ROTATION = -Math.PI / 2;
 
-  // Пастельная палитра под общий тёплый стиль сайта
+  // Сдержанная палитра: чёрный, бумага, акцент
   const PALETTE = [
-    '#f7a6b6',
-    '#ffd39a',
-    '#bfe8d8',
-    '#c9d6ff',
-    '#f6c0dd',
-    '#ffe08a',
-    '#d9c7ff',
-    '#b7e2f2',
+    { bg: '#1d1a17', fg: '#fcfaf5' },
+    { bg: '#f1ebe3', fg: '#181614' },
+    { bg: '#b8495a', fg: '#fcfaf5' },
+    { bg: '#e3dacf', fg: '#181614' },
   ];
-
-  const LABEL_COLOR = '#4a3b35';
   const FONT_STACK = 'Nunito, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
 
   function easeOutQuart(t) {
@@ -160,7 +154,7 @@
       const step = TAU / count;
       const labelSize = Math.max(
         17,
-        Math.round(size * (count > 6 ? 0.034 : count > 4 ? 0.038 : 0.044))
+        Math.round(size * (count > 6 ? 0.034 : count > 4 ? 0.036 : 0.038))
       );
 
       // Секторы
@@ -172,10 +166,10 @@
         ctx.moveTo(cx, cy);
         ctx.arc(cx, cy, radius, from, to);
         ctx.closePath();
-        ctx.fillStyle = PALETTE[i % PALETTE.length];
+        ctx.fillStyle = PALETTE[i % PALETTE.length].bg;
         ctx.fill();
         ctx.lineWidth = size * 0.005;
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+        ctx.strokeStyle = 'rgba(247, 244, 238, 0.9)';
         ctx.stroke();
 
         // Подпись вдоль радиуса; на левой половине разворачиваем, чтобы
@@ -188,10 +182,10 @@
         ctx.rotate(isFlipped ? midAngle + Math.PI : midAngle);
         ctx.textAlign = isFlipped ? 'left' : 'right';
         ctx.textBaseline = 'middle';
-        ctx.fillStyle = LABEL_COLOR;
+        ctx.fillStyle = PALETTE[i % PALETTE.length].fg;
         ctx.font = `800 ${labelSize}px ${FONT_STACK}`;
         const maxChars = count > 6 ? 12 : count > 4 ? 16 : 19;
-        const labelRadius = radius - size * 0.035;
+        const labelRadius = radius - size * 0.028;
         ctx.fillText(
           truncate(this.labels[i], maxChars),
           isFlipped ? -labelRadius : labelRadius,
@@ -200,17 +194,17 @@
         ctx.restore();
       }
 
-      // Светлое кольцо по краю — как у пряничного колеса
+      // Светлое кольцо по краю
       ctx.beginPath();
       ctx.arc(cx, cy, radius - size * 0.008, 0, TAU);
       ctx.lineWidth = size * 0.026;
-      ctx.strokeStyle = '#fff8ef';
+      ctx.strokeStyle = '#f7f4ee';
       ctx.stroke();
 
       ctx.beginPath();
       ctx.arc(cx, cy, radius - size * 0.021, 0, TAU);
       ctx.lineWidth = size * 0.004;
-      ctx.strokeStyle = 'rgba(194, 55, 90, 0.28)';
+      ctx.strokeStyle = 'rgba(184, 73, 90, 0.4)';
       ctx.stroke();
 
       // Лёгкий блик
@@ -229,7 +223,7 @@
       ctx.fillStyle = gloss;
       ctx.fill();
 
-      // Выпавший сектор обводим белым
+      // Выпавший сектор обводим светлым
       if (this.resultIndex !== null && !this.spinning) {
         const from = this.rotation + this.resultIndex * step;
         ctx.beginPath();
@@ -237,7 +231,7 @@
         ctx.arc(cx, cy, radius, from, from + step);
         ctx.closePath();
         ctx.lineWidth = size * 0.012;
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.95)';
+        ctx.strokeStyle = 'rgba(247, 244, 238, 0.95)';
         ctx.stroke();
       }
     }

@@ -3,41 +3,32 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Свидание? 💌 Приглашение</title>
-  <meta name="description" content="Маленькое приглашение на свидание: выбери дату, планы и что-нибудь вкусное. Одна страница, никакой регистрации." />
+  <title>Алина, пойдём на свидание?</title>
+  <meta name="description" content="Маленькое приглашение на свидание." />
   <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" content="#FCF3E7" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#1B1314" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#F7F4EE" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)" />
+  <meta property="og:title" content="Алина, пойдём на свидание?" />
+  <meta property="og:description" content="Маленькое приглашение на свидание." />
+  <meta property="og:image" content="assets/photos/us-1.jpg" />
 
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💌</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤍</text></svg>" />
 
   <!-- Шрифты лежат локально: сайт не зависит от внешних CDN -->
   <link rel="preload" href="assets/fonts/lora-cyr-600.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/nunito-cyr-400.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="assets/fonts/nunito-cyr-800.woff2" as="font" type="font/woff2" crossorigin />
 
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <!-- Тёплый фон: кремовый градиент, мягкие круги и необязательное фото-размытие -->
-  <div class="ambient" aria-hidden="true">
-    <div class="ambient__photo"></div>
-    <span class="blob blob--rose"></span>
-    <span class="blob blob--mint"></span>
-    <span class="blob blob--peach"></span>
-    <span class="sparkle sparkle--1">✦</span>
-    <span class="sparkle sparkle--2">✧</span>
-    <span class="sparkle sparkle--3">✦</span>
-  </div>
-
-  <div class="app">
-    <header class="topbar">
+  <div class="app" id="app">
+    <header class="topbar" id="topbar">
       <div class="brand">
         <span class="brand__avatar">
           <img class="brand__img" src="assets/photos/avatar.jpg" alt="" onerror="this.classList.add('is-broken')" />
-          <span class="brand__fallback" aria-hidden="true">💌</span>
+          <span class="brand__fallback" aria-hidden="true">♥</span>
         </span>
-        <span class="brand__name">Свидание<span class="brand__heart" aria-hidden="true">♥</span></span>
+        <span class="brand__name">Алина</span>
       </div>
 
       <button class="icon-btn" id="themeBtn" type="button" aria-label="Переключить тему" title="Светлая / тёмная тема">
@@ -51,18 +42,19 @@
       </button>
     </header>
 
-    <!-- Шаги появляются только на экранах выбора -->
     <div class="flow" id="flow" hidden>
-      <ol class="stepper" id="stepper" aria-label="Этапы приглашения"></ol>
-      <div class="progress" id="progress" role="progressbar" aria-label="Прогресс" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1">
-        <span class="progress__bar" id="progressBar"></span>
+      <div class="flow__row">
+        <span class="flow__step" id="flowStep">01 / 04</span>
+        <span class="flow__name" id="flowName">Даты</span>
+      </div>
+      <div class="flow__track" id="flowTrack" role="progressbar" aria-label="Прогресс" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1">
+        <span class="flow__bar" id="flowBar"></span>
       </div>
     </div>
 
-    <main class="view view--enter" id="view" aria-live="polite"></main>
+    <main class="view" id="view" aria-live="polite"></main>
   </div>
 
-  <!-- Нижняя панель с главными кнопками, всегда под рукой -->
   <footer class="actionbar" id="actionbar" hidden>
     <div class="actionbar__inner" id="actionbarInner"></div>
   </footer>
@@ -74,8 +66,8 @@
   <script src="js/app.js" defer></script>
 
   <noscript>
-    <p style="position:fixed;inset:auto 16px 16px;margin:0;padding:14px 16px;border-radius:18px;background:#fffdf9;color:#44352f;font:16px/1.4 system-ui,sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.15);text-align:center">
-      Включи, пожалуйста, JavaScript — без него приглашение не откроется 💌
+    <p style="position:fixed;inset:auto 16px 16px;margin:0;padding:14px 16px;border-radius:14px;background:#fff;color:#181614;font:16px/1.4 system-ui,sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.12);text-align:center">
+      Включи, пожалуйста, JavaScript.
     </p>
   </noscript>
 </body>

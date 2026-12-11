@@ -23,14 +23,6 @@
 <body>
   <div class="app" id="app">
     <header class="topbar" id="topbar">
-      <div class="brand">
-        <span class="brand__avatar">
-          <img class="brand__img" src="assets/photos/avatar.jpg" alt="" onerror="this.classList.add('is-broken')" />
-          <span class="brand__fallback" aria-hidden="true">♥</span>
-        </span>
-        <span class="brand__name">Алина</span>
-      </div>
-
       <button class="icon-btn" id="themeBtn" type="button" aria-label="Переключить тему" title="Светлая / тёмная тема">
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path d="M20.5 14.2A8.5 8.5 0 019.8 3.5a7 7 0 1010.7 10.7z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
@@ -41,16 +33,6 @@
         </svg>
       </button>
     </header>
-
-    <div class="flow" id="flow" hidden>
-      <div class="flow__row">
-        <span class="flow__step" id="flowStep">01 / 04</span>
-        <span class="flow__name" id="flowName">Даты</span>
-      </div>
-      <div class="flow__track" id="flowTrack" role="progressbar" aria-label="Прогресс" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1">
-        <span class="flow__bar" id="flowBar"></span>
-      </div>
-    </div>
 
     <main class="view" id="view" aria-live="polite"></main>
   </div>

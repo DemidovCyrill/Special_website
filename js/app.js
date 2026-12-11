@@ -1,26 +1,25 @@
 /* =========================================================================
    app.js — приглашение для Алины
    -------------------------------------------------------------------------
-   Экраны:
-     intro    — 4 фотокадра, переход по нажатию в любом месте
-     dates    — даты (из data/options.json + своя дата)
-     activities — чем займёмся (мультивыбор + колесо)
-     cuisine  — кухня (если выбран ресторан)
-     details  — конкретные варианты по каждой выбранной категории,
-                отфильтрованные по выбранным датам
-     wheel    — необязательное колесо фортуны
-     summary  — итог и кнопка «Готово» (отправка скрыта от пользователя)
-     success  — «Жду тебя ❤️»
+   intro      — 4 фотокадра, переход по нажатию в любом месте
+   dates      — даты из data/options.json + своя дата
+   activities — чем займёмся
+   cuisine    — кухня (если выбран ресторан)
+   details    — карточки конкретных вариантов: несколько дат и сеансов
+   wheel      — необязательное колесо
+   summary    — итог и кнопка «Готово» (отправка скрыта от пользователя)
+   success    — «Жду тебя ❤️»
 
-   Все конкретные варианты (фильмы, рестораны, выставки и т.д.) лежат в
-   data/options.json и содержат дату, ссылку и свои поля.
+   В data/options.json один и тот же фильм/ресторан может встречаться на
+   нескольких датах. Такие записи группируются в одну карточку, внутри
+   которой выбираются даты и сеансы. Можно отметить несколько сеансов.
    ========================================================================= */
 
 (function () {
   'use strict';
 
   /* ------------------------------------------------------------------ */
-  /* 1. Настройки, фотографии и данные                                  */
+  /* 1. Фото, настройки, данные                                          */
   /* ------------------------------------------------------------------ */
 
   const PH = {
@@ -38,24 +37,14 @@
   };
 
   const INTRO = [
-    {
-      title: 'Привет,<br>Алина!',
-      photo: PH.alina,
-      pos: '50% 0%',
-      emoji: '♥',
-    },
+    { title: 'Привет,<br>Алина!', photo: PH.alina, pos: '50% 0%', emoji: '♥' },
     {
       title: 'Так как это<br>твой сайт,<br>я могу делать<br>на нём <em>что угодно</em>',
       photo: PH.us2,
       pos: '50% 30%',
       emoji: '♥',
     },
-    {
-      title: 'Поэтому я<br>спрошу<br>тебя…',
-      photo: PH.us1,
-      pos: '50% 35%',
-      emoji: '♥',
-    },
+    { title: 'Поэтому я<br>спрошу<br>тебя…', photo: PH.us1, pos: '50% 35%', emoji: '♥' },
     {
       title: 'Пойдёшь<br>со мной<br>на <em>свидание</em>?',
       photo: PH.us3,
@@ -97,7 +86,8 @@
     dates: [],
     activities: [],
     cuisines: [],
-    details: {}, // categoryId -> itemId
+    picks: [], // выбранные сеансы
+    activeDates: {}, // categoryId|cardKey -> ISO активной даты
     wheelPicks: [],
     data: null,
     dataError: false,
@@ -156,28 +146,20 @@
     return [img, fallback];
   }
 
-  function photoBand(items) {
-    const band = h('div', 'photo-band');
-    items.forEach((item) => {
-      const box = h('div', 'photo-band__item');
-      const [img, fallback] = imageWithFallback(
-        item.src,
-        'photo-band__img',
-        'photo-band__fallback',
-        item.emoji || '♥',
-        ''
-      );
-      if (item.pos) img.style.objectPosition = item.pos;
-      box.append(img, fallback);
-      band.append(box);
-    });
-    return band;
-  }
+  /** Заголовок и фото в одной строке. */
+  function pageHead(titleText, src, pos) {
+    const head = h('div', 'page-head');
 
-  function h1(text) {
-    const node = h('h1', 'h1');
-    node.textContent = text;
-    return node;
+    const titleNode = h('h1', 'h1');
+    titleNode.textContent = titleText;
+
+    const photo = h('div', 'page-head__photo');
+    const [img, fallback] = imageWithFallback(src, 'page-head__img', 'page-head__fallback', '♥', '');
+    if (pos) img.style.objectPosition = pos;
+    photo.append(img, fallback);
+
+    head.append(titleNode, photo);
+    return head;
   }
 
   function makeBtn(opts) {
@@ -256,7 +238,7 @@
   }
 
   /* ------------------------------------------------------------------ */
-  /* 3. Даты и данные                                                    */
+  /* 3. Даты и загрузка данных                                           */
   /* ------------------------------------------------------------------ */
 
   function dateParts(iso) {
@@ -283,6 +265,15 @@
     return parts ? parts.label : iso;
   }
 
+  function formatShortDate(iso) {
+    const date = new Date(iso + 'T12:00:00');
+    if (Number.isNaN(date.getTime())) return iso;
+    const month = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'short' })
+      .formatToParts(date)
+      .find((part) => part.type === 'month');
+    return date.getDate() + ' ' + (month ? month.value.replace(/\./g, '') : '');
+  }
+
   function toDateOption(iso) {
     const parts = dateParts(iso);
     if (!parts) return null;
@@ -302,15 +293,11 @@
     const options = [];
     const base = new Date();
     base.setHours(12, 0, 0, 0);
-    for (let i = 1; i <= count; i += 1) {
+    for (let i = 0; i < count; i += 1) {
       const date = new Date(base);
       date.setDate(base.getDate() + i);
       const iso =
-        date.getFullYear() +
-        '-' +
-        pad(date.getMonth() + 1) +
-        '-' +
-        pad(date.getDate());
+        date.getFullYear() + '-' + pad(date.getMonth() + 1) + '-' + pad(date.getDate());
       const option = toDateOption(iso);
       if (option) options.push(option);
     }
@@ -324,7 +311,7 @@
         .filter(Boolean)
         .sort((a, b) => a.iso.localeCompare(b.iso));
     }
-    return buildFallbackDates(6);
+    return buildFallbackDates(7);
   }
 
   async function loadData() {
@@ -354,113 +341,206 @@
     return state.dates.map((item) => item.iso).filter(Boolean);
   }
 
-  /** Категории, для которых есть варианты на выбранные даты. */
-  function getCategoryGroups() {
+  function parseTimes(value) {
+    if (Array.isArray(value)) {
+      return value.map((item) => String(item).trim()).filter(Boolean);
+    }
+    if (typeof value === 'string') {
+      return value.split(',').map((item) => item.trim()).filter(Boolean);
+    }
+    return [];
+  }
+
+  function buildMeta(fields, item) {
+    const meta = [];
+    const seen = new Set();
+
+    (fields || []).forEach((field) => {
+      if (field.key === 'time') return;
+      const value = item[field.key];
+      if (!value) return;
+      const normalized = String(value).toLowerCase();
+      if (seen.has(normalized)) return;
+      seen.add(normalized);
+      meta.push({ label: field.label, value: String(value) });
+    });
+
+    return meta;
+  }
+
+  /**
+   * Карточки конкретных вариантов. Одинаковые фильмы/рестораны на разных
+   * датах собираются в одну карточку с набором дат и сеансов.
+   */
+  function getDetailsModel() {
     if (!state.data || !state.data.categories) return [];
 
     const dateSet = new Set(selectedIsoDates());
     if (!dateSet.size) return [];
 
-    const groups = [];
+    const model = [];
 
     state.activities.forEach((activity) => {
       const category = state.data.categories[activity.id];
       if (!category || !Array.isArray(category.items)) return;
 
-      let items = category.items.filter((item) => dateSet.has(item.date));
+      let items = category.items.filter((item) => {
+        const dates = Array.isArray(item.dates) ? item.dates : [item.date];
+        return dates.some((date) => dateSet.has(date));
+      });
 
       if (activity.id === 'restaurant' && state.cuisines.length) {
         const wanted = state.cuisines.map((cuisine) => cuisine.label.toLowerCase());
-        const filtered = items.filter((item) => {
-          const value = String(item.cuisine || '').toLowerCase();
-          return wanted.some((cuisine) => value.includes(cuisine));
-        });
+        const filtered = items.filter((item) =>
+          wanted.some((cuisine) =>
+            String(item.cuisine || '').toLowerCase().includes(cuisine)
+          )
+        );
         if (filtered.length) items = filtered;
       }
 
       if (!items.length) return;
 
-      items = items
-        .slice()
-        .sort((a, b) => (a.date + ' ' + (a.time || '')).localeCompare(b.date + ' ' + (b.time || '')));
+      const cards = new Map();
 
-      groups.push({
-        id: activity.id,
-        label: category.label,
-        emoji: category.emoji,
-        fields: Array.isArray(category.fields) ? category.fields : [],
-        items,
+      items.forEach((item) => {
+        const dates = (Array.isArray(item.dates) ? item.dates : [item.date]).filter((date) =>
+          dateSet.has(date)
+        );
+        if (!dates.length) return;
+
+        const venue = item.cinema || item.place || item.museum || item.address || '';
+        const cardKey = String(item.title || '') + '||' + String(venue);
+        const times = parseTimes(item.times !== undefined ? item.times : item.time);
+
+        let card = cards.get(cardKey);
+        if (!card) {
+          card = {
+            key: cardKey,
+            title: item.title || '',
+            categoryId: activity.id,
+            categoryLabel: category.label,
+            emoji: category.emoji,
+            meta: buildMeta(category.fields, item),
+            dates: [],
+          };
+          cards.set(cardKey, card);
+        }
+
+        dates.forEach((iso) => {
+          let entry = card.dates.find((date) => date.iso === iso);
+          if (!entry) {
+            entry = {
+              iso,
+              label: formatDate(iso),
+              short: formatShortDate(iso),
+              times: [],
+              link: item.link || '',
+            };
+            card.dates.push(entry);
+          }
+
+          if (item.link && !entry.link) entry.link = item.link;
+
+          times.forEach((time) => {
+            if (!entry.times.some((t) => t.value === time)) {
+              entry.times.push({ value: time, itemId: item.id, link: item.link || '' });
+            }
+          });
+        });
       });
-    });
 
-    return groups;
-  }
-
-  function getPickedDetails() {
-    const groups = getCategoryGroups();
-    const picked = [];
-
-    Object.keys(state.details).forEach((categoryId) => {
-      const group = groups.find((item) => item.id === categoryId);
-      if (!group) return;
-      const item = group.items.find((entry) => entry.id === state.details[categoryId]);
-      if (!item) return;
-      picked.push({
-        categoryId,
-        category: group.label,
-        emoji: group.emoji,
-        item,
-        dateLabel: formatDate(item.date),
-        fields: group.fields
-          .map((field) => ({ label: field.label, value: item[field.key] }))
-          .filter((field) => field.value),
+      const cardList = [...cards.values()].filter((card) => card.dates.length);
+      cardList.forEach((card) => {
+        card.dates.sort((a, b) => a.iso.localeCompare(b.iso));
+        card.dates.forEach((date) => date.times.sort((a, b) => a.value.localeCompare(b.value)));
+        card.hasTimes = card.dates.some((date) => date.times.length > 0);
       });
-    });
 
-    return picked;
-  }
-
-  function pruneDetails() {
-    if (!state.data) return;
-    const groups = getCategoryGroups();
-    Object.keys(state.details).forEach((categoryId) => {
-      const group = groups.find((item) => item.id === categoryId);
-      if (!group || !group.items.some((item) => item.id === state.details[categoryId])) {
-        delete state.details[categoryId];
+      if (cardList.length) {
+        model.push({
+          id: activity.id,
+          label: category.label,
+          emoji: category.emoji,
+          cards: cardList,
+        });
       }
     });
+
+    return model;
   }
 
   /* ------------------------------------------------------------------ */
-  /* 4. Шаги                                                             */
+  /* 4. Выбранные сеансы                                                 */
   /* ------------------------------------------------------------------ */
 
-  function flowSteps() {
-    const steps = [
-      { id: 'dates', label: 'Даты' },
-      { id: 'activities', label: 'Планы' },
-    ];
-    if (hasRestaurant()) steps.push({ id: 'cuisine', label: 'Кухня' });
-    if (getCategoryGroups().length) steps.push({ id: 'details', label: 'Детали' });
-    steps.push({ id: 'summary', label: 'Итог' });
-    return steps;
+  function pickKey(pick) {
+    return [pick.categoryId, pick.cardKey, pick.date, pick.time || ''].join('|');
   }
 
-  function updateFlow() {
-    const steps = flowSteps();
-    const index = steps.findIndex((step) => step.id === state.view);
+  function hasPick(categoryId, cardKey, date, time) {
+    return state.picks.some(
+      (pick) =>
+        pick.categoryId === categoryId &&
+        pick.cardKey === cardKey &&
+        pick.date === date &&
+        (pick.time || '') === (time || '')
+    );
+  }
 
-    if (index < 0) {
-      dom.flow.hidden = true;
-      return;
-    }
+  function picksForCard(categoryId, cardKey) {
+    return state.picks.filter(
+      (pick) => pick.categoryId === categoryId && pick.cardKey === cardKey
+    );
+  }
 
-    dom.flow.hidden = false;
-    dom.flowStep.textContent = pad(index + 1) + ' / ' + pad(steps.length);
-    dom.flowName.textContent = steps[index].label;
-    dom.flowTrack.setAttribute('aria-valuemax', String(steps.length));
-    dom.flowTrack.setAttribute('aria-valuenow', String(index + 1));
-    dom.flowBar.style.width = ((index + 1) / steps.length) * 100 + '%';
+  function togglePick(pick) {
+    const key = pickKey(pick);
+    const index = state.picks.findIndex((item) => pickKey(item) === key);
+    if (index >= 0) state.picks.splice(index, 1);
+    else state.picks.push(pick);
+  }
+
+  function prunePicks() {
+    if (!state.data) return;
+    const model = getDetailsModel();
+
+    state.picks = state.picks.filter((pick) => {
+      const group = model.find((item) => item.id === pick.categoryId);
+      const card = group && group.cards.find((item) => item.key === pick.cardKey);
+      if (!card) return false;
+      const entry = card.dates.find((date) => date.iso === pick.date);
+      if (!entry) return false;
+      if (pick.time) return entry.times.some((time) => time.value === pick.time);
+      return entry.times.length === 0;
+    });
+  }
+
+  function buildSendDetails() {
+    const map = new Map();
+
+    state.picks.forEach((pick) => {
+      const key = [pick.categoryId, pick.cardKey, pick.date].join('|');
+      let entry = map.get(key);
+      if (!entry) {
+        entry = {
+          category: pick.categoryLabel,
+          title: pick.title,
+          date: pick.dateLabel,
+          times: [],
+          fields: (pick.meta || []).map((item) => item.label + ': ' + item.value).join(', '),
+          link: pick.link || '',
+        };
+        map.set(key, entry);
+      }
+      if (pick.time) entry.times.push(pick.time);
+      if (!entry.link && pick.link) entry.link = pick.link;
+    });
+
+    return [...map.values()].map((entry) => ({
+      ...entry,
+      time: entry.times.sort().join(', '),
+    }));
   }
 
   /* ------------------------------------------------------------------ */
@@ -472,7 +552,6 @@
 
     dom.view.classList.remove('view--enter');
     dom.view.innerHTML = '';
-    updateFlow();
 
     switch (state.view) {
       case 'intro':
@@ -511,8 +590,8 @@
     if (state.sending) return;
 
     if (view === 'cuisine' && !hasRestaurant()) view = 'activities';
-    if (view === 'details' && !getCategoryGroups().length) view = 'summary';
-    if (view === 'summary') pruneDetails();
+    if (view === 'details' && !getDetailsModel().length) view = 'summary';
+    if (view === 'summary') prunePicks();
 
     state.view = view;
     state.error = '';
@@ -522,15 +601,15 @@
 
   function nextAfterActivities() {
     if (hasRestaurant()) return 'cuisine';
-    return getCategoryGroups().length ? 'details' : 'summary';
+    return getDetailsModel().length ? 'details' : 'summary';
   }
 
   function nextAfterCuisine() {
-    return getCategoryGroups().length ? 'details' : 'summary';
+    return getDetailsModel().length ? 'details' : 'summary';
   }
 
   function backFromSummary() {
-    if (getCategoryGroups().length) return 'details';
+    if (getDetailsModel().length) return 'details';
     if (hasRestaurant()) return 'cuisine';
     return 'activities';
   }
@@ -565,7 +644,6 @@
   function showWaitingForData() {
     document.body.classList.remove('is-intro');
     dom.view.innerHTML = '';
-    dom.flow.hidden = true;
     const card = h('section', 'card card--loading');
     const spinner = h('div', 'spinner');
     spinner.setAttribute('aria-label', 'Загрузка');
@@ -580,7 +658,8 @@
     state.dates = [];
     state.activities = [];
     state.cuisines = [];
-    state.details = {};
+    state.picks = [];
+    state.activeDates = {};
     state.wheelPicks = [];
     state.sending = false;
     state.sent = false;
@@ -601,11 +680,6 @@
     section.setAttribute('role', 'button');
     section.setAttribute('aria-label', 'Далее');
 
-    const top = h('div', 'intro__top');
-    const counter = h('span', 'intro__counter');
-    counter.textContent = pad(state.intro + 1) + ' / ' + pad(INTRO.length);
-    top.append(counter);
-
     const titleNode = h('h1', 'intro__title');
     titleNode.innerHTML = frame.title;
 
@@ -621,18 +695,11 @@
     img.style.objectPosition = frame.pos || '50% 30%';
     photo.append(img, fallback);
 
-    const bottom = h('div', 'intro__bottom');
-    const dots = h('div', 'intro__dots');
-    INTRO.forEach((_, index) => {
-      const dot = h('span', 'intro__dot' + (index === state.intro ? ' is-active' : ''));
-      dots.append(dot);
-    });
     const next = h('span', 'intro__next');
     next.setAttribute('aria-hidden', 'true');
     next.insertAdjacentHTML('beforeend', ICONS.right);
-    bottom.append(dots, next);
 
-    section.append(top, titleNode, photo, bottom);
+    section.append(titleNode, photo, next);
 
     section.addEventListener('click', advanceIntro);
     section.addEventListener('keydown', (event) => {
@@ -676,13 +743,7 @@
 
   function renderDates() {
     const card = h('section', 'card');
-    card.append(
-      photoBand([
-        { src: PH.alina, pos: '50% 14%' },
-        { src: PH.us1, pos: '50% 35%' },
-      ])
-    );
-    card.append(h1('Когда тебе удобно?'));
+    card.append(pageHead('Когда тебе удобно?', PH.us1, '50% 30%'));
 
     const grid = h('div', 'date-grid');
     card.append(grid);
@@ -703,7 +764,7 @@
       label: 'Дальше',
       icon: 'right',
       onClick: () => {
-        pruneDetails();
+        prunePicks();
         go('activities');
       },
     });
@@ -714,9 +775,8 @@
         grid.append(
           dateCard(option, isSelected(state.dates, option.id), () => {
             toggleOption(state.dates, option);
-            pruneDetails();
+            prunePicks();
             refresh();
-            updateFlow();
           })
         );
       });
@@ -877,13 +937,7 @@
 
   function renderActivities() {
     const card = h('section', 'card');
-    card.append(
-      photoBand([
-        { src: PH.him, pos: '50% 16%' },
-        { src: PH.us2, pos: '50% 30%' },
-      ])
-    );
-    card.append(h1('Чем займёмся?'));
+    card.append(pageHead('Чем займёмся?', PH.us2, '50% 30%'));
 
     const chips = h('div', 'chips');
     card.append(chips);
@@ -910,7 +964,7 @@
       label: 'Дальше',
       icon: 'right',
       onClick: () => {
-        pruneDetails();
+        prunePicks();
         go(nextAfterActivities());
       },
     });
@@ -928,9 +982,8 @@
               state.wheelPicks = state.wheelPicks.filter((id) => id !== option.id);
             }
 
-            pruneDetails();
+            prunePicks();
             refresh();
-            updateFlow();
           })
         );
       });
@@ -949,13 +1002,7 @@
 
   function renderCuisine() {
     const card = h('section', 'card');
-    card.append(
-      photoBand([
-        { src: PH.us1, pos: '50% 35%' },
-        { src: PH.us3, pos: '50% 28%' },
-      ])
-    );
-    card.append(h1('Какая кухня?'));
+    card.append(pageHead('Какая кухня?', PH.us3, '50% 28%'));
 
     const chips = h('div', 'chips');
     card.append(chips);
@@ -976,7 +1023,7 @@
     skip.textContent = 'Не важно';
     skip.addEventListener('click', () => {
       state.cuisines = [];
-      pruneDetails();
+      prunePicks();
       go(nextAfterCuisine());
     });
     skipRow.append(skip);
@@ -988,7 +1035,7 @@
       label: 'Дальше',
       icon: 'right',
       onClick: () => {
-        pruneDetails();
+        prunePicks();
         go(nextAfterCuisine());
       },
     });
@@ -999,9 +1046,8 @@
         chips.append(
           chip(option, isSelected(state.cuisines, option.id), () => {
             toggleOption(state.cuisines, option);
-            pruneDetails();
+            prunePicks();
             refresh();
-            updateFlow();
           })
         );
       });
@@ -1015,6 +1061,169 @@
   /* 12. Детали                                                          */
   /* ------------------------------------------------------------------ */
 
+  function detailCardNode(card) {
+    const node = h('div', 'option');
+
+    const head = h('div', 'option__head');
+    const title = h('span', 'option__title');
+    title.textContent = card.title;
+
+    const check = h('span', 'option__check');
+    check.setAttribute('aria-hidden', 'true');
+    check.textContent = '✓';
+
+    head.append(title, check);
+    node.append(head);
+
+    if (card.meta.length) {
+      const meta = h('div', 'option__meta');
+      card.meta.forEach((item) => {
+        const row = h('span', 'meta');
+        const label = h('span', 'meta__label');
+        label.textContent = item.label;
+        row.append(label, document.createTextNode(item.value));
+        meta.append(row);
+      });
+      node.append(meta);
+    }
+
+    const datesRow = h('div', 'option__dates');
+    const timesRow = h('div', 'option__times');
+    const link = h('a', 'option__link');
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = 'Ссылка ↗';
+
+    node.append(datesRow);
+    if (card.hasTimes) node.append(timesRow);
+    node.append(link);
+
+    const stateKey = card.categoryId + '|' + card.key;
+    let active = state.activeDates[stateKey];
+
+    if (!active || !card.dates.some((entry) => entry.iso === active)) {
+      const picked = state.picks.find(
+        (pick) => pick.categoryId === card.categoryId && pick.cardKey === card.key
+      );
+      active = picked ? picked.date : card.dates[0].iso;
+      state.activeDates[stateKey] = active;
+    }
+
+    function cardPicks() {
+      return picksForCard(card.categoryId, card.key);
+    }
+
+    function activeEntry() {
+      return card.dates.find((entry) => entry.iso === active) || card.dates[0];
+    }
+
+    function refresh() {
+      datesRow.innerHTML = '';
+
+      card.dates.forEach((entry) => {
+        const datePicks = cardPicks().filter((pick) => pick.date === entry.iso);
+        const chipNode = h('button', 'date-chip');
+        chipNode.type = 'button';
+        chipNode.textContent = entry.short;
+
+        if (card.hasTimes) {
+          chipNode.classList.toggle('is-active', entry.iso === active);
+          if (datePicks.length) {
+            const dot = h('span', 'dot');
+            dot.setAttribute('aria-hidden', 'true');
+            chipNode.append(dot);
+          }
+          chipNode.setAttribute('aria-label', 'Дата ' + entry.label);
+          chipNode.addEventListener('click', () => {
+            active = entry.iso;
+            state.activeDates[stateKey] = active;
+            refresh();
+          });
+        } else {
+          const selected = datePicks.length > 0;
+          chipNode.classList.toggle('is-selected', selected);
+          chipNode.setAttribute('aria-pressed', selected ? 'true' : 'false');
+          chipNode.setAttribute('aria-label', 'Дата ' + entry.label);
+          chipNode.addEventListener('click', () => {
+            togglePick({
+              categoryId: card.categoryId,
+              cardKey: card.key,
+              title: card.title,
+              emoji: card.emoji,
+              categoryLabel: card.categoryLabel,
+              meta: card.meta,
+              date: entry.iso,
+              dateLabel: entry.label,
+              time: '',
+              itemId: entry.times[0] ? entry.times[0].itemId : '',
+              link: entry.link || '',
+            });
+            refresh();
+          });
+        }
+
+        datesRow.append(chipNode);
+      });
+
+      if (card.hasTimes) {
+        timesRow.innerHTML = '';
+        const entry = activeEntry();
+
+        entry.times.forEach((time) => {
+          const chipNode = h('button', 'time-chip');
+          chipNode.type = 'button';
+          chipNode.textContent = time.value;
+
+          const selected = hasPick(card.categoryId, card.key, entry.iso, time.value);
+          chipNode.classList.toggle('is-selected', selected);
+          chipNode.setAttribute('aria-pressed', selected ? 'true' : 'false');
+
+          chipNode.addEventListener('click', () => {
+            togglePick({
+              categoryId: card.categoryId,
+              cardKey: card.key,
+              title: card.title,
+              emoji: card.emoji,
+              categoryLabel: card.categoryLabel,
+              meta: card.meta,
+              date: entry.iso,
+              dateLabel: entry.label,
+              time: time.value,
+              itemId: time.itemId,
+              link: time.link || entry.link || '',
+            });
+            refresh();
+          });
+
+          timesRow.append(chipNode);
+        });
+      }
+
+      let linkEntry = activeEntry();
+      if (!card.hasTimes) {
+        const picked = cardPicks()[0];
+        if (picked) {
+          linkEntry = card.dates.find((entry) => entry.iso === picked.date) || linkEntry;
+        }
+      }
+
+      if (linkEntry && linkEntry.link) {
+        link.href = linkEntry.link;
+        link.hidden = false;
+      } else {
+        link.removeAttribute('href');
+        link.hidden = true;
+      }
+
+      const selected = cardPicks().length > 0;
+      node.classList.toggle('is-selected', selected);
+      check.classList.toggle('is-on', selected);
+    }
+
+    refresh();
+    return node;
+  }
+
   function detailGroupNode(group) {
     const section = h('section', 'detail-group');
 
@@ -1025,85 +1234,18 @@
     title.append(emoji, document.createTextNode(group.label));
 
     const list = h('div', 'detail-group__options');
-    const options = new Map();
-
-    function refreshGroup() {
-      options.forEach((option, itemId) => {
-        const selected = state.details[group.id] === itemId;
-        option.classList.toggle('is-selected', selected);
-        const main = option.querySelector('.option__main');
-        if (main) main.setAttribute('aria-pressed', selected ? 'true' : 'false');
-      });
-    }
-
-    group.items.forEach((item) => {
-      const option = h('div', 'option');
-
-      const main = h('button', 'option__main');
-      main.type = 'button';
-      main.setAttribute('aria-pressed', 'false');
-
-      const date = h('span', 'option__date');
-      date.textContent = formatDate(item.date);
-
-      const name = h('span', 'option__title');
-      name.textContent = item.title;
-
-      const meta = h('span', 'option__meta');
-      group.fields.forEach((field) => {
-        const value = item[field.key];
-        if (!value) return;
-        const row = h('span', 'meta');
-        const label = h('span', 'meta__label');
-        label.textContent = field.label;
-        row.append(label, document.createTextNode(String(value)));
-        meta.append(row);
-      });
-
-      main.append(date, name, meta);
-
-      main.addEventListener('click', () => {
-        if (state.details[group.id] === item.id) {
-          delete state.details[group.id];
-        } else {
-          state.details[group.id] = item.id;
-        }
-        refreshGroup();
-      });
-
-      const link = h('a', 'option__link');
-      link.href = item.link;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      link.textContent = 'Ссылка ↗';
-
-      const check = h('span', 'option__check');
-      check.setAttribute('aria-hidden', 'true');
-      check.textContent = '✓';
-
-      option.append(main, link, check);
-      options.set(item.id, option);
-      list.append(option);
-    });
+    group.cards.forEach((card) => list.append(detailCardNode(card)));
 
     section.append(title, list);
-    refreshGroup();
     return section;
   }
 
   function renderDetails() {
-    const groups = getCategoryGroups();
+    const model = getDetailsModel();
 
     const card = h('section', 'card');
-    card.append(
-      photoBand([
-        { src: PH.us2, pos: '50% 30%' },
-        { src: PH.us3, pos: '50% 28%' },
-      ])
-    );
-    card.append(h1('Что именно?'));
-
-    groups.forEach((group) => card.append(detailGroupNode(group)));
+    card.append(pageHead('Что именно?', PH.alina, '50% 8%'));
+    model.forEach((group) => card.append(detailGroupNode(group)));
 
     dom.view.append(card);
 
@@ -1111,7 +1253,7 @@
       label: 'Дальше',
       icon: 'right',
       onClick: () => {
-        pruneDetails();
+        prunePicks();
         go('summary');
       },
     });
@@ -1128,13 +1270,7 @@
 
   function renderWheel() {
     const card = h('section', 'card');
-    card.append(
-      photoBand([
-        { src: PH.us3, pos: '50% 28%' },
-        { src: PH.alina, pos: '50% 14%' },
-      ])
-    );
-    card.append(h1('Доверимся колесу?'));
+    card.append(pageHead('Доверимся колесу?', PH.him, '50% 4%'));
 
     let candidates = remainingActivities();
 
@@ -1248,7 +1384,7 @@
         setBtnLabel(primary, 'Крутить');
         buildWheel();
         wheel.reset();
-        pruneDetails();
+        prunePicks();
       });
       actions.append(undo);
 
@@ -1309,41 +1445,93 @@
 
   function plansContent() {
     const wrap = h('div');
-    const picked = getPickedDetails();
+
+    if (!state.activities.length) {
+      const empty = h('span', 'plan__empty');
+      empty.textContent = '—';
+      wrap.append(empty);
+      return wrap;
+    }
 
     state.activities.forEach((activity) => {
-      const detail = picked.find((item) => item.categoryId === activity.id);
+      const activityPicks = state.picks.filter((pick) => pick.categoryId === activity.id);
 
-      if (!detail) {
+      if (!activityPicks.length) {
         const tag = h('span', 'tag');
         tag.textContent = activity.emoji + ' ' + activity.label;
         wrap.append(tag);
         return;
       }
 
-      const block = h('div', 'picked');
-      const title = h('span', 'picked__title');
-      title.textContent = detail.emoji + ' ' + detail.item.title;
+      const byCard = new Map();
+      activityPicks.forEach((pick) => {
+        if (!byCard.has(pick.cardKey)) byCard.set(pick.cardKey, []);
+        byCard.get(pick.cardKey).push(pick);
+      });
 
-      const meta = h('span', 'picked__meta');
-      const fieldValues = detail.fields.map((field) => field.value).filter(Boolean);
-      meta.textContent = detail.category + ' · ' + detail.dateLabel + (fieldValues.length ? ' · ' + fieldValues.join(' · ') : '');
+      byCard.forEach((cardPicks) => {
+        const first = cardPicks[0];
+        const block = h('div', 'picked');
 
-      const link = h('a', 'picked__link');
-      link.href = detail.item.link;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      link.textContent = 'Ссылка ↗';
+        const category = h('span', 'picked__category');
+        category.textContent = first.categoryLabel;
 
-      block.append(title, meta, link);
-      wrap.append(block);
+        const title = h('span', 'picked__title');
+        title.textContent = first.title;
+
+        block.append(category, title);
+
+        if (first.meta && first.meta.length) {
+          const meta = h('span', 'picked__meta');
+          meta.textContent = first.meta
+            .map((item) => item.label + ': ' + item.value)
+            .join(' · ');
+          block.append(meta);
+        }
+
+        const byDate = new Map();
+        cardPicks.forEach((pick) => {
+          if (!byDate.has(pick.date)) {
+            byDate.set(pick.date, {
+              date: pick.date,
+              label: pick.dateLabel,
+              times: [],
+              link: pick.link || '',
+            });
+          }
+          const entry = byDate.get(pick.date);
+          if (pick.time) entry.times.push(pick.time);
+          if (!entry.link && pick.link) entry.link = pick.link;
+        });
+
+        const sessions = h('div', 'picked__sessions');
+        [...byDate.values()]
+          .sort((a, b) => a.date.localeCompare(b.date))
+          .forEach((entry) => {
+            const row = h('div', 'picked__session');
+
+            const label = h('span');
+            label.textContent =
+              entry.label + (entry.times.length ? ' — ' + entry.times.sort().join(', ') : '');
+
+            row.append(label);
+
+            if (entry.link) {
+              const link = h('a', 'picked__link');
+              link.href = entry.link;
+              link.target = '_blank';
+              link.rel = 'noopener noreferrer';
+              link.textContent = 'Ссылка ↗';
+              row.append(link);
+            }
+
+            sessions.append(row);
+          });
+
+        block.append(sessions);
+        wrap.append(block);
+      });
     });
-
-    if (!state.activities.length) {
-      const empty = h('span', 'plan__empty');
-      empty.textContent = '—';
-      wrap.append(empty);
-    }
 
     return wrap;
   }
@@ -1359,18 +1547,15 @@
 
   function renderSummary() {
     const card = h('section', 'card');
-    card.append(
-      photoBand([
-        { src: PH.alina, pos: '50% 14%' },
-        { src: PH.him, pos: '50% 16%' },
-        { src: PH.us1, pos: '50% 35%' },
-      ])
-    );
-    card.append(h1('Наш вечер'));
+    card.append(pageHead('Наш вечер', PH.us1, '50% 30%'));
 
     const plan = h('div', 'plan');
     plan.append(planRow('Даты', tags(state.dates), () => go('dates')));
-    plan.append(planRow('Планы', plansContent(), () => go('activities')));
+    plan.append(
+      planRow('Планы', plansContent(), () =>
+        go(getDetailsModel().length ? 'details' : 'activities')
+      )
+    );
     if (hasRestaurant()) {
       plan.append(planRow('Кухня', cuisinesContent(), () => go('cuisine')));
     }
@@ -1394,12 +1579,11 @@
   }
 
   function successDateLabel() {
-    const picked = getPickedDetails();
-    if (picked.length) {
-      const sorted = picked
+    if (state.picks.length) {
+      const sorted = state.picks
         .slice()
-        .sort((a, b) => String(a.item.date).localeCompare(String(b.item.date)));
-      return formatDate(sorted[0].item.date);
+        .sort((a, b) => a.date.localeCompare(b.date));
+      return formatDate(sorted[0].date);
     }
     return state.dates.length ? state.dates[0].label : '';
   }
@@ -1451,13 +1635,7 @@
     button.disabled = true;
     setBtnLabel(button, 'Секунду…');
 
-    const details = getPickedDetails().map((detail) => ({
-      category: detail.category,
-      title: detail.item.title,
-      date: detail.dateLabel,
-      fields: detail.fields.map((field) => field.label + ': ' + field.value).join(', '),
-      link: detail.item.link,
-    }));
+    const details = buildSendDetails();
 
     try {
       if (!window.DateInviteForm || typeof window.DateInviteForm.sendInvite !== 'function') {
@@ -1532,11 +1710,6 @@
 
   function cacheDom() {
     dom.view = document.getElementById('view');
-    dom.flow = document.getElementById('flow');
-    dom.flowStep = document.getElementById('flowStep');
-    dom.flowName = document.getElementById('flowName');
-    dom.flowTrack = document.getElementById('flowTrack');
-    dom.flowBar = document.getElementById('flowBar');
     dom.actionbar = document.getElementById('actionbar');
     dom.actionbarInner = document.getElementById('actionbarInner');
     dom.themeBtn = document.getElementById('themeBtn');

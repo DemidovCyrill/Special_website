@@ -25,7 +25,8 @@
     return details
       .map((detail) => {
         const lines = ['— ' + detail.category + ': ' + detail.title];
-        if (detail.date) lines.push('  Когда: ' + detail.date);
+        const when = [detail.date, detail.time].filter(Boolean).join(', ');
+        if (when) lines.push('  Когда: ' + when);
         if (detail.fields) lines.push('  ' + detail.fields);
         if (detail.link) lines.push('  Ссылка: ' + detail.link);
         return lines.join('\n');
@@ -87,7 +88,7 @@
         .map((detail) => {
           return [
             detail.category + ': ' + detail.title,
-            detail.date,
+            [detail.date, detail.time].filter(Boolean).join(', '),
             detail.fields,
             detail.link,
           ]

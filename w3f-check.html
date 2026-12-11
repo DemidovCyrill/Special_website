@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Проверка отправки</title>
+</head>
+<body style="margin:0;padding:20px;font:16px/1.5 monospace;background:#fff;color:#111">
+  <pre id="out">pending</pre>
+  <script src="js/form-handler.js"></script>
+  <script>
+    (async () => {
+      const out = document.getElementById('out');
+      try {
+        const result = await window.DateInviteForm.sendInvite({
+          dates: ['Сб, 12 декабря', 'Пн, 14 декабря'],
+          activities: ['Кино', 'Ресторан', 'Игры на планшете'],
+          cuisines: ['Итальянская'],
+          wheel: ['Прогулка'],
+          details: [
+            {
+              category: 'Кино',
+              title: 'Голодные игры: Рассвет Жатвы',
+              date: 'Сб, 12 декабря',
+              time: '18:50',
+              fields: 'Кинотеатр: Люксор Гудзон',
+              link: 'https://www.luxorfilm.ru/films/the-hunger-games-sunrise-on-the-reaping?day=2026-12-12',
+            },
+            {
+              category: 'Кино',
+              title: 'Голодные игры: Рассвет Жатвы',
+              date: 'Пн, 14 декабря',
+              time: '20:20',
+              fields: 'Кинотеатр: Люксор Гудзон',
+              link: 'https://www.luxorfilm.ru/films/the-hunger-games-sunrise-on-the-reaping?day=2026-12-14',
+            },
+            {
+              category: 'Ресторан',
+              title: 'THE БЫК',
+              date: 'Сб, 12 декабря',
+              time: '19:00',
+              fields: 'Кухня: Итальянская, Адрес: Большая Тульская 13',
+              link: 'https://yandex.ru/maps/',
+            },
+            {
+              category: 'Игры на планшете',
+              title: 'Бравлик',
+              date: 'Сб, 12 декабря',
+              time: '',
+              fields: '',
+              link: 'https://yandex.ru/search/?text=Бравлик',
+            },
+          ],
+        });
+        out.textContent = 'OK ' + JSON.stringify(result);
+      } catch (error) {
+        out.textContent = 'ERROR code=' + (error.code || '') + ' message=' + error.message;
+      }
+    })();
+  </script>
+</body>
+</html>

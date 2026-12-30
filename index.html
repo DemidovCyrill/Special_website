@@ -1,56 +1,36 @@
-<!DOCTYPE html>
-<html lang="ru" data-theme="light">
+<!doctype html>
+<html lang="ru">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Алина, пойдём на свидание?</title>
-  <meta name="description" content="Маленькое приглашение на свидание." />
-  <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" content="#F7F4EE" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)" />
-  <meta property="og:title" content="Алина, пойдём на свидание?" />
-  <meta property="og:description" content="Маленькое приглашение на свидание." />
-  <meta property="og:image" content="assets/photos/us-1.jpg" />
-
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤍</text></svg>" />
-
-  <!-- Шрифты лежат локально: сайт не зависит от внешних CDN -->
-  <link rel="preload" href="assets/fonts/lora-cyr-600.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="assets/fonts/nunito-cyr-400.woff2" as="font" type="font/woff2" crossorigin />
-
-  <link rel="stylesheet" href="css/style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#040711">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Созвездие нас — для Алины</title>
+  <meta name="description" content="Пять звёзд. Каждая — о тебе. Новогоднее небо для Алины.">
+  <meta property="og:title" content="Созвездие нас — для Алины">
+  <meta property="og:description" content="Пять звёзд. Каждая — о тебе.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071022'/%3E%3Cpath d='M32 8c1.9 16.2 11.8 26.1 28 28-16.2 1.9-26.1 11.8-28 28-1.9-16.2-11.8-26.1-28-28 16.2-1.9 26.1-11.8 28-28z' fill='%23e7c78f'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/lora-cyr-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/nunito-cyr-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/quest.css">
 </head>
 <body>
-  <div class="app" id="app">
-    <header class="topbar" id="topbar">
-      <button class="icon-btn" id="themeBtn" type="button" aria-label="Переключить тему" title="Светлая / тёмная тема">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M20.5 14.2A8.5 8.5 0 019.8 3.5a7 7 0 1010.7 10.7z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7" />
-          <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
-        </svg>
-      </button>
-    </header>
+  <div class="cosmos" aria-hidden="true">
+    <canvas id="starfield"></canvas>
+    <div class="cosmos__veil"></div>
+  </div>
 
+  <div class="app">
     <main class="view" id="view" aria-live="polite"></main>
   </div>
 
-  <footer class="actionbar" id="actionbar" hidden>
-    <div class="actionbar__inner" id="actionbarInner"></div>
-  </footer>
-
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/wheel.js" defer></script>
-  <script src="js/form-handler.js" defer></script>
-  <script src="js/app.js" defer></script>
-
   <noscript>
-    <p style="position:fixed;inset:auto 16px 16px;margin:0;padding:14px 16px;border-radius:14px;background:#fff;color:#181614;font:16px/1.4 system-ui,sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.12);text-align:center">
-      Включи, пожалуйста, JavaScript.
-    </p>
+    <div class="noscript">Для этого неба нужен JavaScript.</div>
   </noscript>
+
+  <script src="js/quest.js"></script>
 </body>
 </html>
